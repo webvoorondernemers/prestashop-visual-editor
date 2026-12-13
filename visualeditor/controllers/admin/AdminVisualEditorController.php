@@ -1,4 +1,9 @@
 <?php
+/**
+ * Copyright © 2026 webvoorondernemers.nl
+ * Licensed under the Academic Free License version 3.0
+ * SPDX-License-Identifier: AFL-3.0
+ */
 if (!defined('_PS_VERSION_')) exit;
 use VisualEditor\Document;
 class AdminVisualEditorController extends ModuleAdminController
