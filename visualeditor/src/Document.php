@@ -1,4 +1,9 @@
 <?php
+/**
+ * Copyright © 2026 webvoorondernemers.nl
+ * Licensed under the Academic Free License version 3.0
+ * SPDX-License-Identifier: AFL-3.0
+ */
 namespace VisualEditor;
 
 final class Document

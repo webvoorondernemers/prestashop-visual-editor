@@ -1,4 +1,9 @@
 <?php
+/**
+ * Copyright © 2026 webvoorondernemers.nl
+ * Licensed under the Academic Free License version 3.0
+ * SPDX-License-Identifier: AFL-3.0
+ */
 if(!isset($boot,$assets)) exit;
 $boot['locales']=[];
 foreach(glob(__DIR__.'/../locales/*.json') as $path){
@@ -14,7 +19,7 @@ header('Content-Type: text/html; charset=utf-8');
 <link rel="stylesheet" href="<?=$assets?>editor.css?v=015"></head>
 <body>
 <script id="boot" type="application/json"><?=VisualEditor\Document::json($boot)?></script>
-<header id="bar" title="Visual editor 0.1.5"></header><div id="work"><nav id="rail"></nav><aside id="panel"></aside>
+<header id="bar" title="Visual editor 0.1.6"></header><div id="work"><nav id="rail"></nav><aside id="panel"></aside>
 <main id="stage"><div id="ruler"></div><div id="window"><iframe id="preview" title="Shop preview" sandbox="allow-same-origin"></iframe></div><footer id="trail"></footer></main></div>
 <div id="problem" role="alert" hidden></div><dialog id="dialog"></dialog><div role="status" id="toast"></div>
 <input type="file" id="importer" hidden accept=".json"><input type="file" id="photo" accept="image/jpeg,image/webp,image/png" hidden>
