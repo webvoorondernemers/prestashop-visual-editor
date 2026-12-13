@@ -1,3 +1,8 @@
+/**
+ * Copyright © 2026 webvoorondernemers.nl
+ * Licensed under the Academic Free License version 3.0
+ * SPDX-License-Identifier: AFL-3.0
+ */
 .sb-site{container:sb / inline-size;color:var(--sb-ink);width:100%;isolation:isolate;text-align:left}
 .sb-site .sbx{box-sizing:border-box;min-width:0;margin:0 auto;width:100%;max-width:var(--sb-limit);padding:var(--sb-pad) var(--sb-side);min-height:var(--sb-height);border:0;border-radius:var(--sb-radius);color:var(--sb-fg);--sb-photo:none;background-color:var(--sb-bg);background-image:var(--sb-photo);background-position:var(--sb-pos);background-size:cover;background-repeat:no-repeat;font-family:var(--sb-family),sans-serif;font-weight:var(--sb-weight);font-size:var(--sb-size);font-style:normal;text-align:var(--sb-align);line-height:var(--sb-leading);letter-spacing:var(--sb-tracking);text-transform:none;overflow-wrap:anywhere}
 .sb-site .sbx-wide{width:100vw;max-width:none;position:relative;left:50%;margin-left:-50vw}

@@ -1,3 +1,8 @@
+/**
+ * Copyright © 2026 webvoorondernemers.nl
+ * Licensed under the Academic Free License version 3.0
+ * SPDX-License-Identifier: AFL-3.0
+ */
 *{box-sizing:border-box}body{margin:0;--violet:#6345de;--line:#e4e6ed;--soft:#f0edff;--muted:#697183;color:#1f2332;font:14px/1.45 "Segoe UI",Arial,sans-serif;overflow:hidden;background:white}button,input,textarea,select{font:inherit;color:inherit}button,a,input,select,textarea{outline-offset:2px;outline-color:var(--violet)}button,a{cursor:pointer;transition:background .12s,border-color .12s,color .12s}button{border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:34px;background:transparent;border-radius:8px;font-weight:550;padding:6px 10px;white-space:nowrap}button:hover{background:#f1f2f6}button:disabled{opacity:.35;cursor:default}button.active,.active{color:var(--violet);background:var(--soft)}button.primary{background:var(--violet);color:white;padding:8px 17px;border-radius:9px}button.primary:hover{background:#4b32b1}button.soft{border-color:var(--line)}button.danger{color:#bb3434}button.tiny{padding:5px;width:33px}svg{width:18px;height:18px;vertical-align:middle;flex-shrink:0;stroke-width:1.75}a{color:inherit;text-decoration:none}
 #bar{display:flex;align-items:center;gap:8px;height:66px;padding:0 19px;border-bottom:1px solid var(--line);position:relative;z-index:4}
 .brand{font-size:18px;font-weight:700;letter-spacing:-.7px;display:flex;align-items:center;gap:9px;padding-right:15px}.brand svg{width:31px;height:31px}.divider{height:25px;border-left:1px solid var(--line);margin:0 5px}

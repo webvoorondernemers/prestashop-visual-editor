@@ -1,3 +1,8 @@
+/**
+ * Copyright © 2026 webvoorondernemers.nl
+ * Licensed under the Academic Free License version 3.0
+ * SPDX-License-Identifier: AFL-3.0
+ */
 (()=>{
 'use strict';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

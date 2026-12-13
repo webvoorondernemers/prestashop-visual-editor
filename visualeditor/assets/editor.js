@@ -1,3 +1,8 @@
+/**
+ * Copyright © 2026 webvoorondernemers.nl
+ * Licensed under the Academic Free License version 3.0
+ * SPDX-License-Identifier: AFL-3.0
+ */
 (()=>{
 'use strict';
 const $=q=>document.querySelector(q),{esc:e,render,fonts,safe}=window.SB,boot=JSON.parse($('#boot').textContent),{site,pages,types}=boot,st=boot.state,frame=$('#preview'),panel=$('#panel'),dialog=$('#dialog');
@@ -224,7 +229,7 @@ function sidebar(){
  }
  if(mode==='library')s='<h2>'+e(tr("Templates"))+'</h2><p class="intro">'+e(tr("Insert a fully editable section."))+'</p>'+doc.library.map((x,i)=>'<div class="flex">'+btn('reuse:'+i,'star',tr("Insert"),tr(x.label)||label[x.type],'grow')+tiny('forget:'+i,'delete',tr("Remove from library"))+'</div>').join('')+recipes.map(([l,d],i)=>'<button data-a="recipe:'+i+'" class="template"><div style="background:'+palettes[i%4][1]+';color:'+palettes[i%4][0]+'">'+icon(['image','box','product','layers','nav','chips'][i])+e(l)+'</div><p>'+e(d)+'</p></button>').join('');
  if(mode==='time')s='<h2>'+e(tr("Versions"))+'</h2><p class="intro">'+e(tr("Restore as a draft. History holds up to 10 versions or 6 MB."))+'</p>'+flatButton('snapshot','save',tr("Save version"))+(st.live?flatButton('restore:live','time',tr("Published version")):'')+st.history.map((v,i)=>flatButton('restore:'+i,'time',v.at)).join('');
- if(mode==='gear')s='<h2>'+e(tr("File"))+'</h2><p class="intro">'+e(site.name)+' · '+(boot.local?tr("Local sandbox"):'PrestaShop · 0.1.5')+'</p>'+field('language',tr("Design language"),site.lang,site.languages.map(l=>[l.id,l.name.toUpperCase()]))+flatButton('save','save',tr("Save draft"))+flatButton('export','download',tr("Export design"))+flatButton('import','pages',tr("Import design"))+flatButton('pasteJSON','copy',tr('Paste design'))+'<p class="tip">'+e(tr("Check image links and product IDs in the destination shop."))+'</p>'+flatButton('empty','delete',tr("Clear page"))+(st.live?flatButton('withdraw','back',tr("Unpublish")):'')+flatButton('help','help',tr("Help and shortcuts"))+'<p class="credit">'+e(tr("Made by"))+' <b>webvoorondernemers.nl</b></p>';
+ if(mode==='gear')s='<h2>'+e(tr("File"))+'</h2><p class="intro">'+e(site.name)+' · '+(boot.local?tr("Local sandbox"):'PrestaShop · 0.1.6')+'</p>'+field('language',tr("Design language"),site.lang,site.languages.map(l=>[l.id,l.name.toUpperCase()]))+flatButton('save','save',tr("Save draft"))+flatButton('export','download',tr("Export design"))+flatButton('import','pages',tr("Import design"))+flatButton('pasteJSON','copy',tr('Paste design'))+'<p class="tip">'+e(tr("Check image links and product IDs in the destination shop."))+'</p>'+flatButton('empty','delete',tr("Clear page"))+(st.live?flatButton('withdraw','back',tr("Unpublish")):'')+flatButton('help','help',tr("Help and shortcuts"))+'<p class="credit">'+e(tr("Made by"))+' <b>webvoorondernemers.nl</b></p>';
  panel.innerHTML='<button data-a="fold" class="fold">'+icon('close')+' '+e(tr("Close"))+'</button>'+s;
 }
 const palettes=[['#22292b','#f7f5ef','#9c492c'],['#142f35','#eef4f1','#146656'],['#3c2945','#f6f1fa','#693b8c'],['#27231f','#fff4eb','#191c21']];
