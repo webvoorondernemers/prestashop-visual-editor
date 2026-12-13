@@ -1,4 +1,9 @@
 <?php
+/**
+ * Copyright © 2026 webvoorondernemers.nl
+ * Licensed under the Academic Free License version 3.0
+ * SPDX-License-Identifier: AFL-3.0
+ */
 if (!defined('_PS_VERSION_')) exit;
 require_once __DIR__.'/src/Document.php';
 use VisualEditor\Document;
@@ -8,7 +13,7 @@ class Visualeditor extends Module
     public function __construct()
     {
         $this->name='visualeditor';
-        $this->version='0.1.5';
+        $this->version='0.1.6';
         $this->author='webvoorondernemers.nl';
         $this->tab='front_office_features';
         $this->bootstrap=true;
