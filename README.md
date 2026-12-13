@@ -1,6 +1,17 @@
 # PrestaShop Visual Editor
 
-**webvoorondernemers.nl** · 0.1.5 · preview for PrestaShop 9
+**webvoorondernemers.nl** · 0.1.6 · preview for PrestaShop 9
+
+## Free on unlimited domains
+
+**Everyone can use this module free of charge on an unlimited number of domains, including commercial stores and client websites. No subscription or activation key is required.**
+
+Iedereen mag deze module gratis gebruiken op zoveel domeinen als gewenst, ook voor commerciële webshops en websites van klanten. Je hebt geen abonnement of activatiesleutel nodig.
+
+Copyright © 2026 webvoorondernemers.nl  
+Licensed under the Academic Free License version 3.0 ([AFL-3.0](LICENSE.md)). Please read the license before using, modifying or sharing the module.
+
+## Getting started
 
 Build a page from scratch, or preview Meridian (watches), Riviera (fashion), Botanica (beauty) and Tempo (sport). Use the Hero banner shortcut on Home. Pages → Footer adds a new section or edits the existing draft. Pages → Contact puts text above the native contact form. PrestaShop still manages the form fields, delivery, account and checkout logic.
 
@@ -17,6 +28,6 @@ Duplicate locales/en.json as a two-letter locale such as it.json. Edit language 
 
 For feedback include PrestaShop, PHP, browser, theme, language, steps, expected and actual behaviour. Remove tokens, customer details and admin URLs from reports.
 
-## Test build 0.1.5
+## Test build 0.1.6
 The first screen is an unsaved example. Under Themes choose Start blank to begin with a clean draft. Blank pages inherit the original theme. A product-specific layout without blocks inherits the product template. Use Disabled with blocks to suppress it on one product. Save a version before trying another layout. Invalid placements of Shop content are rejected before publishing. If another tab saves first, export your work before reloading.
 
