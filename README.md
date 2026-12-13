@@ -1,0 +1,22 @@
+# PrestaShop Visual Editor
+
+**webvoorondernemers.nl** · 0.1.5 · preview for PrestaShop 9
+
+Build a page from scratch, or preview Meridian (watches), Riviera (fashion), Botanica (beauty) and Tempo (sport). Use the Hero banner shortcut on Home. Pages → Footer adds a new section or edits the existing draft. Pages → Contact puts text above the native contact form. PrestaShop still manages the form fields, delivery, account and checkout logic.
+
+Use the installable visualeditor.zip attached to a release. GitHub's automatic source archive has a different folder structure. No account, API key or domain activation is required by this module. The demo images are AI generated. Product previews use the shop's own catalogue.
+
+To export, choose File → Export design → Download file or Copy design. Import with Import design or Paste design, then confirm. A design may contain store-specific content. Do not include production exports in public reports.
+
+Start with guide/en.html. Also included: nl, de, fr, es, pl. Open these files after extracting a copy of the archive. Install the original ZIP on a backed-up staging shop.
+
+One self-contained module. Each shop/language has one draft and publication in PREFIX_visualeditor. Photos go to img/visualeditor/SHOP_ID. Unpublish before uninstall. Removing the module retains these records and files. Back them up alongside the database. Test with JavaScript and GD enabled. The storefront uses client-side rendering. Check SEO, cache, accessibility, forms and theme compatibility before considering production use. Native forms remain managed by PrestaShop. The preview represents layouts, not working checkout forms. The selector loads up to 500 catalogue items and the storefront up to 60 per page. Images and catalogue items are not embedded in exported designs.
+
+## Translation
+Duplicate locales/en.json as a two-letter locale such as it.json. Edit language and the values in messages, keep the keys in English. Save UTF-8 JSON. Reload the editor. Missing keys use English. The language selector is browser-local. The six HTML guides are independent printable files. New languages use the English guide unless a guide is added and enabled. Storefront example copy is Dutch for Dutch shops and English otherwise. The PrestaShop module entry uses English.
+
+For feedback include PrestaShop, PHP, browser, theme, language, steps, expected and actual behaviour. Remove tokens, customer details and admin URLs from reports.
+
+## Test build 0.1.5
+The first screen is an unsaved example. Under Themes choose Start blank to begin with a clean draft. Blank pages inherit the original theme. A product-specific layout without blocks inherits the product template. Use Disabled with blocks to suppress it on one product. Save a version before trying another layout. Invalid placements of Shop content are rejected before publishing. If another tab saves first, export your work before reloading.
+
