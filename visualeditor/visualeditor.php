@@ -13,7 +13,7 @@ class Visualeditor extends Module
     public function __construct()
     {
         $this->name='visualeditor';
-        $this->version='0.1.6';
+        $this->version='0.1.8';
         $this->author='webvoorondernemers.nl';
         $this->tab='front_office_features';
         $this->bootstrap=true;
@@ -62,26 +62,140 @@ class Visualeditor extends Module
         if($input['action']==='save')return ['rev'=>$rev+1];
         return ['rev'=>$rev+1,'live'=>$live,'history'=>$h];
     }
-    public function catalogue($lang,$ids=null){
-        $c=$this->context;$ln=$c->link;$shop=(int)$c->shop->id;$lang=(int)$lang;
-        $filter=$ids===null?'':' AND p.id_product IN ('.implode(',',array_merge([0],array_map('intval',$ids))).')';
-        $rows=Db::getInstance()->executeS('SELECT p.id_product AS id,pl.name,pl.link_rewrite,im.id_image FROM '._DB_PREFIX_.'product_shop p JOIN '._DB_PREFIX_.'product_lang pl ON p.id_product=pl.id_product AND pl.id_lang='.$lang.' AND pl.id_shop='.$shop.' LEFT JOIN '._DB_PREFIX_.'image_shop im ON im.id_product=p.id_product AND im.id_shop=p.id_shop AND im.cover=1 WHERE p.id_shop='.$shop." AND p.active=1 AND p.visibility IN ('both','catalog') ".$filter.' ORDER BY p.id_product LIMIT '.($ids===null?500:60));
-        $out=[];
-        foreach($rows as $r){
-            $id=(int)$r['id'];
-            if($ids!==null&&!Product::checkAccessStatic($id,(int)($c->customer->id??0)))continue;
-            $out[]=['id'=>$id,'name'=>$r['name'],'url'=>$ln->getProductLink($id,$r['link_rewrite'],null,null,$lang,$shop),
-            'img'=>$r['id_image']?preg_replace('~^//~','https://',$ln->getImageLink($r['link_rewrite'],(int)$r['id_image'])):'',
-            'price'=>($c->currency&&$c->currency->iso_code&&!Configuration::get('PS_CATALOG_MODE')&&($ids===null||Group::getCurrent()->show_prices))?$c->getCurrentLocale()->formatPrice(Product::getPriceStatic($id,Product::getTaxCalculationMethod() == PS_TAX_INC),$c->currency->iso_code):''];
+    private function formatCataloguePrice(int $productId, string $currencyCode): string
+    {
+        try {
+            $amount = Product::getPriceStatic($productId, Product::getTaxCalculationMethod() == PS_TAX_INC);
+            // A missing combination can have no amount. Zero is a valid price.
+            if (!is_numeric($amount) || !is_finite((float) $amount)) {
+                return '';
+            }
+            return $this->context->getCurrentLocale()->formatPrice($amount, $currencyCode);
+        } catch (Throwable $e) {
+            error_log('VisualEditor price for product '.$productId.': '.get_class($e));
+            return '';
+        }
+    }
+
+    // Only the authenticated editor may request a list. A list never includes prices.
+    public function editorProducts(int $lang, array $input): array
+    {
+        $mode = $input['mode'] ?? '';
+        if ($mode === 'picker' || $mode === 'sample') {
+            return $this->catalogue($lang, [], [], true, $mode === 'picker' ? 500 : 3);
+        }
+        if ($mode !== 'preview') {
+            throw new InvalidArgumentException('Invalid setting');
+        }
+        foreach (['ids','prices'] as $field) {
+            $values = $input[$field] ?? null;
+            if (!is_array($values) || count($values) > 60) {
+                throw new InvalidArgumentException('Invalid setting');
+            }
+            foreach ($values as $value) {
+                if (!is_int($value) || $value < 1) {
+                    throw new InvalidArgumentException('Invalid setting');
+                }
+            }
+        }
+        return $this->catalogue($lang, $input['ids'], $input['prices'], true);
+    }
+
+    public function catalogue(int $lang, array $ids, array $prices, bool $editor = false, int $listLimit = 0): array
+    {
+        $list = $editor && in_array($listLimit, [3,500], true);
+        $ids = array_unique(array_map('intval', $ids));
+        if (!$ids && !$list) {
+            return [];
+        }
+        $context = $this->context;
+        $link = $context->link;
+        $shop = (int) $context->shop->id;
+        $filter = $list ? '' : ' AND p.id_product IN ('.implode(',', $ids).')';
+        $rows = Db::getInstance()->executeS(
+            'SELECT p.id_product AS id, p.show_price, pl.name, pl.link_rewrite, im.id_image
+             FROM '._DB_PREFIX_.'product_shop p
+             JOIN '._DB_PREFIX_.'product_lang pl ON p.id_product = pl.id_product
+                 AND pl.id_lang = '.$lang.' AND pl.id_shop = '.$shop.'
+             LEFT JOIN '._DB_PREFIX_.'image_shop im ON im.id_product = p.id_product
+                 AND im.id_shop = p.id_shop AND im.cover = 1
+             WHERE p.id_shop = '.$shop." AND p.active = 1 AND p.visibility IN ('both','catalog')"
+             .$filter.' ORDER BY p.id_product LIMIT '.($list ? $listLimit : 60)
+        );
+        $currencyCode = (string) ($context->currency->iso_code ?? '');
+        $showPrices = !$list && $prices && $currencyCode !== ''
+            && !Configuration::get('PS_CATALOG_MODE')
+            && ($editor || Group::getCurrent()->show_prices);
+
+        $out = [];
+        foreach ($rows ?: [] as $row) {
+            $id = (int) $row['id'];
+            try {
+                if (!$editor && !Product::checkAccessStatic($id, (int) ($context->customer->id ?? 0))) {
+                    continue;
+                }
+                $out[] = [
+                    'id' => $id,
+                    'name' => $row['name'],
+                    'url' => $link->getProductLink($id, $row['link_rewrite'], null, null, $lang, $shop),
+                    'img' => $row['id_image']
+                        ? preg_replace('~^//~', 'https://', $link->getImageLink($row['link_rewrite'], (int) $row['id_image']))
+                        : '',
+                    'price' => $showPrices && !empty($row['show_price']) && in_array($id, $prices, true)
+                        ? $this->formatCataloguePrice($id, $currencyCode) : '',
+                ];
+            } catch (Throwable $e) {
+                error_log('VisualEditor product '.$id.': '.get_class($e));
+            }
         }
         return $out;
     }
-    public function site($lang,$ids=null){
+
+    public function pageProducts(int $lang, array $pages, int $current): array
+    {
+        $ids = $prices = [];
+        $collect = function ($nodes) use (&$collect, &$ids, &$prices, $current) {
+            foreach ($nodes as $node) {
+                if (isset($node['children'])) {
+                    $collect($node['children']);
+                }
+                $type = $node['type'];
+                if (!in_array($type, ['products','product','price','productname','cover'], true)) {
+                    continue;
+                }
+                $selected = array_filter(array_map('intval', explode(',', (string) ($node['ids'] ?? ''))));
+                if (!$selected && $current) {
+                    // The native product price is already rendered by the theme and follows combinations.
+                    if ($type !== 'price') {
+                        $ids[$current] = $current;
+                    }
+                    continue;
+                }
+                foreach ($selected as $id) {
+                    $ids[$id] = $id;
+                    if (in_array($type, ['product','products','price'], true)) {
+                        $prices[$id] = $id;
+                    }
+                    if ($type !== 'products') {
+                        break;
+                    }
+                }
+            }
+        };
+        foreach ($pages as $page) {
+            $collect($page['nodes']);
+        }
+        return $this->catalogue($lang, array_values($ids), array_values($prices));
+    }
+
+
+
+    public function site($lang){
         $c=$this->context;$link=$c->link;
         $urls=[];
         foreach(['index','cart','my-account','contact','search','order','authentication','new-products','best-sales','prices-drop'] as $page)$urls[$page]=$link->getPageLink($page,true,$lang);
         return ['name'=>Configuration::get('PS_SHOP_NAME'),'base'=>$link->getBaseLink(),'urls'=>$urls,'lang'=>$lang,
-            'logo'=>_PS_IMG_.Configuration::get('PS_LOGO'),'products'=>$this->catalogue($lang,$ids)];
+            'logo'=>_PS_IMG_.Configuration::get('PS_LOGO'),'products'=>[]];
     }
     public function hookActionOutputHTMLBefore($params)
     {
@@ -101,17 +215,12 @@ class Visualeditor extends Module
                 if($pg&&!empty($pg['nodes'])&&$pg['mode']!=='off')$pages[$k]=$pg;
             }
             if(!$pages)return;
-            $ids=$page==='product'?[$id]:[];
-            $collect=function($nodes)use(&$collect,&$ids){foreach($nodes as $n){
-                if(in_array($n['type'],['products','product','price','productname','cover'],true))$ids=array_merge($ids,array_map('intval',explode(',',(string)($n['ids']??''))));
-                if(isset($n['children']))$collect($n['children']);
-            }};
-            foreach($pages as $pg)$collect($pg['nodes']);
-            $site=$this->site($lang,array_values(array_unique($ids)));
+            $site=$this->site($lang);
+            $site['products']=$this->pageProducts($lang,$pages,$page==='product'?$id:0);
             if($page==='category'&&$id){$category=new Category($id,$lang);if(Validate::isLoadedObject($category))$site['category']=$category->name;}
             $data=['site'=>$site,'current'=>$page==='product'?$id:0,'key'=>$key,'theme'=>$doc['theme'],'pages'=>$pages];
             $path=htmlspecialchars($this->_path.'assets/',ENT_QUOTES);
-            $html='<link rel="stylesheet" href="'.$path.'shop.css?v='.$this->version.'"><script id="visualeditor-data" type="application/json">'.Document::json($data).'</script><script defer src="'.$path.'shop.js?v='.$this->version.'"></script>';
+            $html='<link rel="stylesheet" href="'.$path.'shop.css?v='.$this->version.'"><script id="visualeditor-data" type="application/json">'.Document::json($data).'</script><script defer src="'.$path.'shop.js?v='.$this->version.'.2"></script>';
             $pos=strripos($params['html'],'</body>');
             $params['html']=substr_replace($params['html'],$html,$pos,0);
         }catch(Throwable $e){error_log('VisualEditor: '.get_class($e).' '.$e->getMessage());}
