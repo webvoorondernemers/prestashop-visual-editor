@@ -22,7 +22,7 @@ function draw(n){
  const img=(src,alt)=>'<img loading="lazy" src="'+esc(safe(src))+'" alt="'+esc(alt)+'">';
  const a=(txt,url,cls='')=>'<a class="'+cls+'" href="'+link(url)+'">'+lines(txt)+'</a>';
  const txt=lines(t==='category'&&site.category?site.category:n.text),align=pick(n.align,['left','center','right']),ids=String(n.ids||'').split(',').map(Number).filter(x=>x>0);
- const products=(ids.length?ids:[Number(current)||(edit?site.products[0]?.id:0)]).map(id=>site.products.find(p=>+p.id===id)).filter(Boolean);
+ const products=(ids.length?ids:[Number(current)]).map(id=>site.products.find(p=>+p.id===id)).filter(Boolean);
  const p=products[0];
  const size=num(n.size??(t==='title'?40:16),16,180);
  prop('fg',paint(n.fg,'inherit'));prop('bg',paint(n.bg,'transparent'));prop('radius',px('radius',0,300));
@@ -61,7 +61,7 @@ function draw(n){
  case 'gallery':inner='<div class="sbx-grid">'+parts(n.body).filter(([u])=>safe(u)!=='#').map(([u,l])=>'<figure>'+img(u,l)+'<figcaption>'+esc(l)+'</figcaption></figure>').join('')+'</div>';break;
  case 'timer':inner=txt+' <time data-sb-end="'+esc(n.body)+'">'+esc(n.body)+'</time>';break;
  case 'features':inner='<div class="sbx-grid">'+parts(n.body).map(([label,v])=>'<div><b>'+esc(label)+'</b><br>'+esc(v)+'</div>').join('')+'</div>';break;
- case 'products':case 'product':inner=products.length?'<div class="sbx-grid">'+(t==='product'?products.slice(0,1):products).map(q=>'<a href="'+link(q.url)+'">'+(q.img?img(q.img,q.name):'')+'<b>'+esc(q.name)+'</b><span>'+esc(q.price)+'</span></a>').join('')+'</div>':empty;break;
+ case 'products':case 'product':inner=products.length?'<div class="sbx-grid">'+(t==='product'?products.slice(0,1):products).map(q=>'<a href="'+link(q.url)+'">'+(q.img?img(q.img,q.name):'')+'<b>'+esc(q.name)+'</b><span'+(current&&!ids.length?' class="sbx-liveprice"':'')+'>'+esc(q.price)+'</span></a>').join('')+'</div>':empty;break;
  case 'price':case 'productname':inner=p?esc(p[t==='price'?'price':'name']):empty;if(t==='price'&&current&&!ids.length)cls+=' sbx-liveprice';break;
  case 'shopname':inner=a(site.name,site.urls.index);break;
  case 'search':inner='<form action="'+link(site.urls.search)+'" method="get"><input type="hidden" name="controller" value="search"><input aria-label="'+esc(n.text)+'" placeholder="'+esc(n.text)+'" name="s" required><button aria-label="'+esc(tr("Search"))+'">→</button></form>';break;
@@ -103,7 +103,24 @@ if(document.querySelector('[data-visualeditor] .sbx-wide')){
  const fit=()=>document.querySelectorAll('[data-visualeditor] .sb-site').forEach(el=>el.style.setProperty('--ve-window',document.documentElement.clientWidth+'px'));
  fit();window.addEventListener('resize',fit,{passive:true});
 }
-const sync=()=>{const p=document.querySelector('.product-prices .current-price-value,.product-prices [itemprop="price"],.product-prices .current-price span');if(p?.textContent.trim())document.querySelectorAll('.sbx-liveprice').forEach(el=>el.textContent=p.textContent.trim())};
-sync();window.prestashop?.on?.('updatedProduct',sync);
+// Hummingbird uses a direct text node with an accessible label. Classic wraps the amount.
+function currentPrice(doc) {
+ const source = doc.querySelector('.js-product-prices .product__price, .product__prices .product__price')
+  || doc.querySelector('.product-prices .current-price-value')
+  || doc.querySelector('.product-prices .current-price [itemprop="price"]:not(meta), .product-prices .current-price span')
+  || doc.querySelector('.product-prices .current-price');
+ if (!source) return '';
+ const amount = source.cloneNode(true);
+ amount.querySelectorAll('.visually-hidden, .sr-only, [hidden], del, .regular-price').forEach(label => label.remove());
+ return amount.textContent.trim();
+}
+function sync() {
+ const targets = document.querySelectorAll('[data-visualeditor] .sbx-liveprice');
+ if (!targets.length) return;
+ const value = currentPrice(document);
+ targets.forEach(el => el.textContent = value);
+}
+sync();
+window.prestashop?.on?.('updatedProduct', sync);
 clocks(document);if(document.querySelector('[data-sb-end]'))setInterval(()=>clocks(document),1000);
 })();

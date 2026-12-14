@@ -6,7 +6,7 @@
 (()=>{
 'use strict';
 const $=q=>document.querySelector(q),{esc:e,render,fonts,safe}=window.SB,boot=JSON.parse($('#boot').textContent),{site,pages,types}=boot,st=boot.state,frame=$('#preview'),panel=$('#panel'),dialog=$('#dialog');
-const packs=boot.locales,rawPages={...pages},copyForShop=(en,nl)=>site.languages.find(l=>+l.id===+site.lang)?.name.toLowerCase()==='nl'?nl:en;
+const packs=boot.locales,rawPages={...pages},copyForShop=en=>packs[ui]?.examples?.[en]??en;
 let ui='en';try{ui=localStorage.getItem('visualeditor.lang')||'en'}catch{}
 function tr(s){return Object.hasOwn(packs[ui].messages,s)?packs[ui].messages[s]:s}
 function setUI(code){
@@ -18,7 +18,7 @@ function setUI(code){
 function chooseUI(){
  return '<select id="uiLang" title="'+e(tr('Editor language'))+'" aria-label="'+e(tr('Editor language'))+'">'+['en',...Object.keys(packs).filter(k=>k!=='en')].map(k=>'<option value="'+e(k)+'" '+(ui===k?'selected':'')+'>'+e(k.toUpperCase())+' · '+e(packs[k].language)+'</option>').join('')+'</select>'
 }
-const css=new URL('shop.css?v=015',document.currentScript.src).href;
+const css=new URL('shop.css?v=018.2',document.currentScript.src).href;
 const clone=x=>JSON.parse(JSON.stringify(x)),uid=()=> 'n'+crypto.getRandomValues(new Uint32Array(2)).join('');
 const icons={looks:'M3 3h8v8H3zM15 3h6v5h-6zM3 15h8v6H3zM15 12h6v9h-6z',
 plus:'M12 5v14M5 12h14',add:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM17.5 14v7M14 17.5h7',layers:'m3 7 9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5',pages:'M5 2h10l4 4v16H5zM14 2v6h5M8 12h8M8 16h6',style:'M3 4h18v6H3zM6 10v4h12v-4M12 14v7',library:'M3 3h18v18H3zM3 9h18M10 9v12',time:'M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l4 2',gear:'M4 6h7M15 6h5M11 3h4v6h-4zM4 17h3M11 17h9M7 14h4v6H7z',back:'M10 5 3 12l7 7M3 12h18',down:'m6 9 6 6 6-6',up:'m6 15 6-6 6 6',right:'m9 6 6 6-6 6',monitor:'M2 3h20v14H2zM12 17v4M8 21h8',tablet:'M5 2h14v20H5zM11 19h2',mobile:'M7 2h10v20H7zM11 19h2',undo:'M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v2',redo:'m15 5 6 6-6 6M21 11H10a6 6 0 0 0-6 6v2',eye:'M2 12Q12 -3 22 12Q12 27 2 12M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',close:'M5 5l14 14M5 19 19 5',copy:'M8 8h13v13H8zM4 16H3V3h13v1',delete:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7',search:'M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0M16 16l6 6',tick:'m4 12 5 5L20 6',save:'M4 3h13l4 4v14H4zM8 3v6h8V3M8 21v-8h9v8',text:'M3 5h18M3 10h13M3 15h18M3 20h9',title:'M4 4h16v4M4 8V4M12 4v16M8 20h8',image:'M3 3h18v18H3zM3 17l5-5 4 4 4-5 5 6M9 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0',box:'M2 5h20v14H2zM12 5v14',button:'M11 17H2V6h20v8M13 12l2 10 2-4 5-2z',rule:'M2 12h20',space:'M3 4h18M3 20h18M12 8v8M9 10l3-3 3 3M9 14l3 3 3-3',faq:'M3 4h18v16H3zM3 12h18M7 8h4M7 16h4M16 8h2M16 16h2',quote:'M3 5h7v8l-5 6H3l3-7H3zM14 5h7v8l-5 6h-2l3-7h-3z',video:'M3 4h18v16H3zM10 9l5 3-5 3z',chips:'M12 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M22 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0',badge:'M3 3h9l10 10-9 9L3 12zM8 8h.1',product:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M8 4l9 5',cart:'M2 4h3l3 12h11l3-9H6M10 20h.1M18 20h.1',account:'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21a8 7 0 0 1 16 0',link:'M9 15l6-6M13 6l2-2a4 4 0 0 1 6 6l-4 4q-3 3-6 0M11 18l-2 2a4 4 0 0 1-6-6l4-4q3-3 6 0',edit:'M3 21l5-1L21 7l-4-4L4 16zM14 6l4 4',drag:'M9 5h.3M15 5h.3M9 12h.3M15 12h.3M9 19h.3M15 19h.3',download:'M12 3v12M6 10l6 6 6-6M3 17v4h18v-4',help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M9 9a3 3 0 1 1 4 3l-1 2M12 17h.1',star:'m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3z'};
@@ -29,19 +29,20 @@ let label,looks,recipes;function localize(){const names=[tr("Section"),tr("Headi
 label=Object.fromEntries(types.map((t,i)=>[t,names[i]]));
 }
 const n=(type,props={},children)=>({id:uid(),type,...props,...(children?{children}:{})}),box=(props,...children)=>n('box',props,children),txt=(text,props)=>n('text',{text,...props}),title=(text,props)=>n('title',{text,...props}),cta=(text,url)=>n('button',{text,url,size:14});
-const art=site.media||[],products=site.products,allIds=products.slice(0,3).map(p=>p.id).join(','),pic=art[0]||products[0]?.img||'';
+const art=site.media||[],products=site.products,missingProducts=new Set(),pic=art[0]||'';
+let allIds=products.slice(0,3).map(p=>p.id).join(',');
 const native=()=>n('native',{text:'Shop content'});
 function make(t){const props={
- box:{gap:18,pad:24},title:{text:copyForShop('A new heading','Een nieuwe titel'),size:40},text:{text:copyForShop('Click to tell your story.','Klik op deze tekst om je verhaal te vertellen.')},button:{text:copyForShop('Discover more  →','Ontdek meer  →'),url:'@home',size:14},image:{src:pic,alt:''},gallery:{body:(art.length?art:products.map(p=>p.img)).slice(0,3).join('\n'),cols:3,gap:12,height:220},space:{height:40},faq:{text:copyForShop('How can we help?','Wat wil je weten?'),body:copyForShop('Write a short answer here.','Geef hier een kort en duidelijk antwoord.'),pad:16},quote:{text:copyForShop('Good design starts with a good story.','Een goed ontwerp begint met een goed verhaal.'),body:copyForShop('Our team','Het team'),size:30,pad:30},badge:{text:copyForShop('New','Nieuw'),size:13},features:{body:copyForShop('Personal advice | We help you choose\nCarefully packed | Attention to detail\nQuestions? | Contact our team','Persoonlijk advies | Wij helpen je kiezen\nMet zorg verpakt | Aandacht voor elk detail\nVragen? | Neem contact met ons op'),cols:3,pad:28},chips:{body:copyForShop('#D2AD69 | Gold\n#B8BAC2 | Silver\n#1E2229 | Onyx','#D2AD69 | Goud\n#B8BAC2 | Zilver\n#1E2229 | Onyx'),size:12,gap:14},timer:{text:copyForShop('Remaining','Nog'),body:new Date(Date.now()+604800000).toISOString().slice(0,16)},notice:{text:copyForShop('Welcome to our shop','Welkom in onze winkel'),align:'center',fg:'paper',bg:'ink',size:13,pad:10},nav:{body:copyForShop('Home | @home\nOffers | @prices-drop\nContact | @contact','Home | @home\nAanbiedingen | @prices-drop\nContact | @contact'),size:14,align:'center'},link:{text:copyForShop('Read more →','Lees verder →'),url:'@home'},products:{cols:3,ids:allIds,gap:20},product:{ids:String(products[0]?.id||'')},productname:{size:32},price:{size:24},shopname:{size:24,weight:700},search:{text:copyForShop('Search our shop','Zoek in de winkel')},account:{text:copyForShop('My account','Mijn account')},cart:{text:copyForShop('Cart','Winkelwagen')},contact:{text:copyForShop('Get in touch','Neem contact op')},logo:{width:170},category:{text:copyForShop('Our collection','Onze collectie'),size:36},native:{text:'Shop content'}};
+ box:{gap:18,pad:24},title:{text:copyForShop('A new heading'),size:40},text:{text:copyForShop('Click to tell your story.')},button:{text:copyForShop('Discover more  →'),url:'@home',size:14},image:{src:pic,alt:''},gallery:{body:(art.length?art:products.map(p=>p.img)).slice(0,3).join('\n'),cols:3,gap:12,height:220},space:{height:40},faq:{text:copyForShop('How can we help?'),body:copyForShop('Write a short answer here.'),pad:16},quote:{text:copyForShop('Good design starts with a good story.'),body:copyForShop('Our team'),size:30,pad:30},badge:{text:copyForShop('New'),size:13},features:{body:copyForShop('Personal advice | We help you choose\nCarefully packed | Attention to detail\nQuestions? | Contact our team'),cols:3,pad:28},chips:{body:copyForShop('#D2AD69 | Gold\n#B8BAC2 | Silver\n#1E2229 | Onyx'),size:12,gap:14},timer:{text:copyForShop('Remaining'),body:new Date(Date.now()+604800000).toISOString().slice(0,16)},notice:{text:copyForShop('Welcome to our shop'),align:'center',fg:'paper',bg:'ink',size:13,pad:10},nav:{body:copyForShop('Home | @home\nOffers | @prices-drop\nContact | @contact'),size:14,align:'center'},link:{text:copyForShop('Read more →'),url:'@home'},products:{cols:3,ids:allIds,gap:20},product:{ids:''},productname:{size:32},price:{size:24},shopname:{size:24,weight:700},search:{text:copyForShop('Search our shop')},account:{text:copyForShop('My account')},cart:{text:copyForShop('Cart')},contact:{text:copyForShop('Get in touch')},logo:{width:170},category:{text:copyForShop('Our collection'),size:36},native:{text:'Shop content'}};
  return n(t,props[t]||{},t==='box'?[]:null)}
 const overline=text=>txt(text,{size:11,weight:700,tracking:2.4});
 function localRecipes(){recipes=[
- [tr("Hero banner"),tr("Image, heading and button"),()=>[box({label:'Hero',bgImage:pic||lookPath(0),bg:'ink',fg:'paper',height:495,shade:32,side:65,pad:54,gap:20},overline(copyForShop('THE COLLECTION','DE COLLECTIE')),title(copyForShop('Make room for something new.','Ruimte voor iets nieuws.'),{size:64,tag:'h1'}),cta(copyForShop('Shop the collection  →','Ontdek de collectie  →'),'#collection')),box({anchor:'collection',gap:26,side:44,pad:44},title(copyForShop('Our favourites','Onze favorieten')),...(products.length?[make('products')]:[]))]],
- [tr("Two columns"),tr("Image and story"),()=>[box({cols:2,gap:0,bg:'paper'},n('image',{src:pic,height:420}),box({pad:40,gap:16},overline(copyForShop('IN FOCUS','UITGELICHT')),title(copyForShop('Behind the scenes','Het verhaal erachter')),txt(copyForShop('Share what makes your shop special.','Vertel wat jouw winkel bijzonder maakt.')),cta(copyForShop('Read more','Lees verder'),'@contact')))]],
- [tr("Product guide"),tr("Shop content, service and FAQ"),()=>[native(),box({width:1100,pad:32},make('features'),title(copyForShop('Frequently asked questions','Veelgestelde vragen')),make('faq'),make('faq'))]],
- [tr("Shop header"),tr("Shop name, menu and cart"),()=>[make('notice'),box({cols:3,pad:18,side:32},make('shopname'),make('nav'),n('cart',{text:copyForShop('Cart','Winkelwagen'),align:'right'}))]],
+ [tr("Hero banner"),tr("Image, heading and button"),()=>[box({label:'Hero',bgImage:pic||lookPath(0),bg:'ink',fg:'paper',height:495,shade:32,side:65,pad:54,gap:20},overline(copyForShop('THE COLLECTION')),title(copyForShop('Make room for something new.'),{size:64,tag:'h1'}),cta(copyForShop('Shop the collection  →'),'#collection')),box({anchor:'collection',gap:26,side:44,pad:44},title(copyForShop('Our favourites')),...(allIds?[make('products')]:[]))]],
+ [tr("Two columns"),tr("Image and story"),()=>[box({cols:2,gap:0,bg:'paper'},n('image',{src:pic,height:420}),box({pad:40,gap:16},overline(copyForShop('IN FOCUS')),title(copyForShop('Behind the scenes')),txt(copyForShop('Share what makes your shop special.')),cta(copyForShop('Read more'),'@contact')))]],
+ [tr("Product guide"),tr("Shop content, service and FAQ"),()=>[native(),box({width:1100,pad:32},make('features'),title(copyForShop('Frequently asked questions')),make('faq'),make('faq'))]],
+ [tr("Shop header"),tr("Shop name, menu and cart"),()=>[make('notice'),box({cols:3,pad:18,side:32},make('shopname'),make('nav'),n('cart',{text:copyForShop('Cart'),align:'right'}))]],
  [tr("Service"),tr("Compact footer with links"),()=>[box({bg:'ink',fg:'paper',pad:44,cols:2},make('shopname'),make('nav'))]],
- [tr("Inspiration"),tr("Gallery and colours"),()=>[box({pad:36,bg:'paper',gap:22},overline(copyForShop('INSPIRATION','INSPIRATIE')),title(copyForShop('A mood of your own','Een eigen sfeer')),make('gallery'),make('chips'))]]];
+ [tr("Inspiration"),tr("Gallery and colours"),()=>[box({pad:36,bg:'paper',gap:22},overline(copyForShop('INSPIRATION')),title(copyForShop('A mood of your own')),make('gallery'),make('chips'))]]];
 }
 let doc=clone(st.draft),key='home',selected='',mode='add',device='monitor',preview=false,drag=null,clip=null,search='',dirty=false,serial=0,saveTimer,busy=false,toastTimer,photoField='src',focusTab='content',editing=false;
 let past=[],future=[],starter=false,pendingImport=null,conflict=false;
@@ -83,8 +84,87 @@ async function request(data,file=false){
  const r=await fetch(endpoint,{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest',...(boot.local?{'X-Visual-Token':boot.token}:{})},body});
  const raw=await r.text();let res;try{res=JSON.parse(raw.trim())}catch{
  throw Error(tr(r.redirected||r.status===403?'Check your login and try again.':'Save failed')+' · HTTP '+r.status)}
- if(!r.ok||res.error||(!file&&!Number.isInteger(res.rev)))throw Object.assign(Error((tr(res.error)||tr("Save failed"))+" ("+r.status+")"),{conflict:r.status===409});return res;
+ if(!r.ok||res.error||(!file&&data.action!=='catalogue'&&!Number.isInteger(res.rev)))throw Object.assign(Error((tr(res.error)||tr("Save failed"))+" ("+r.status+")"),{conflict:r.status===409});return res;
 }
+// Keep read-only catalogue requests separate from draft saves and revision numbers.
+const priced = new Set(), pendingProducts = new Set();
+let indexRequest, sampleRequest, previewTimer, pickerIntent = 0;
+function mergeProducts(rows, priceIds = []) {
+ for (const row of rows) {
+  const existing = products.find(p => +p.id === row.id);
+  if (!existing) products.push(row);
+  else if (!priced.has(row.id) || priceIds.includes(row.id)) Object.assign(existing, row);
+  missingProducts.delete(row.id);
+ }
+ for (const id of priceIds) priced.add(id);
+}
+async function readProducts(mode, ids = [], prices = []) {
+ const result = await request({action:'catalogue', mode, ids, prices});
+ if (!Array.isArray(result.products)) throw Error(tr('Check product IDs'));
+ mergeProducts(result.products, prices);
+ return result.products;
+}
+function sampleItems() {
+ return sampleRequest ??= readProducts('sample').then(rows => {
+  allIds = rows.map(p => p.id).join(',');
+  return rows;
+ }).catch(error => {sampleRequest = null; throw error});
+}
+function pickerItems() {
+ return indexRequest ??= readProducts('picker').catch(error => {indexRequest = null; throw error});
+}
+function productNeeds(nodes, current) {
+ const needs = new Map();
+ function visit(items) {
+  for (const x of items) {
+   if (x.children) visit(x.children);
+   if (!['products','product','productname','cover','price'].includes(x.type)) continue;
+   const ids = String(x.ids || '').split(',').map(Number).filter(n => Number.isSafeInteger(n) && n > 0);
+   if (!ids.length && current) ids.push(current);
+   for (const id of ids) {
+    needs.set(id, needs.get(id) || ['products','product','price'].includes(x.type));
+    if (x.type !== 'products') break;
+   }
+  }
+ }
+ visit(nodes);
+ return needs;
+}
+async function previewProducts(nodes, page, refresh) {
+ if (boot.local) return;
+ try {
+  const generic = page === 'product';
+  const current = page.startsWith('product:') ? Number(page.split(':')[1]) : generic ? -1 : 0;
+  const needs = productNeeds(nodes, current);
+  if (needs.has(-1)) {
+   const first = (await sampleItems())[0]?.id;
+   if (first) needs.set(first, needs.get(first) || needs.get(-1));
+   needs.delete(-1);
+   if (site.previewId !== first) { site.previewId = first; refresh() }
+  }
+  const ids = [...needs.keys()].filter(id => !missingProducts.has(id) && !pendingProducts.has(id) &&
+    (!products.some(p => +p.id === id) || (needs.get(id) && !priced.has(id)))).slice(0,60);
+  if (!ids.length) return;
+  ids.forEach(id => pendingProducts.add(id));
+  try {
+   const rows = await readProducts('preview', ids, ids.filter(id => needs.get(id)));
+   for (const id of ids) if (!rows.some(p => p.id === id)) missingProducts.add(id);
+  } finally { ids.forEach(id => pendingProducts.delete(id)) }
+  refresh();
+ } catch (error) { toast(tr('Check product IDs')+' · '+error.message) }
+}
+function queuePreview(items) {
+ clearTimeout(previewTimer);
+ const nodes = [...items];
+ if (key === 'home') for (const part of [doc.pages.header, doc.pages.footer]) {
+  if (part?.mode === 'replace') nodes.push(...part.nodes);
+ }
+ previewTimer = setTimeout(() => previewProducts(nodes, key, () => {
+  if (!editing) canvas();
+ }), 120);
+}
+
+
 async function save(action){
  if(busy){toast(tr("Saving. Try again shortly."));return false}
  if(action==='save'&&!dirty&&!starter)return true;
@@ -107,10 +187,10 @@ function changePage(k){key=k;selected='';mode='pages';if(innerWidth<641&&pg().no
 
 
 function localLooks(){looks=[
- ['Meridian',tr('Watches & jewellery'),copyForShop('Time, considered.','Tijd voor detail.'),copyForShop('Brushed steel, fine leather and the quiet sweep of a second hand.','Geborsteld staal, fijn leer en de rustige slag van een secondewijzer.'),copyForShop('The watch edit','Onze horloges'),'#361b20','#f9f4ed','#802638','Georgia',2],
- ['Riviera',tr("Fashion & accessories"),'Soleil\nd’été.',copyForShop('Light layers and crisp lines for long days by the sea.','Lichte lagen, heldere lijnen. Gemaakt voor de lange dagen aan de kust.'),copyForShop('The summer edit','De zomerselectie'),'#122852','#f8f6ec','#163cb0','Georgia',0],
- ['Botanica',tr("Beauty & wellness"),copyForShop('A moment\nfor you.','De tijd voor\njezelf.'),copyForShop('Discover everyday skincare inspired by nature.','Ontdek dagelijkse verzorging met het karakter van de natuur.'),copyForShop('Daily rituals','Dagelijkse rituelen'),'#1b332d','#f1efdf','#526846','Georgia',32],
- ['Tempo',tr("Sport & lifestyle"),'MOVE\nFASTER.',copyForShop('Explore the new collection for your next run.','Ontdek de nieuwe collectie voor je volgende run.'),copyForShop('Ready to run','Klaar voor de start'),'#171718','#fafafa','#c6320b','Arial',0]
+ ['Meridian',tr('Watches & jewellery'),copyForShop('Time, considered.'),copyForShop('Brushed steel, fine leather and the quiet sweep of a second hand.'),copyForShop('The watch edit'),'#361b20','#f9f4ed','#802638','Georgia',2],
+ ['Riviera',tr("Fashion & accessories"),'Summer\nsun.',copyForShop('Light layers and crisp lines for long days by the sea.'),copyForShop('The summer edit'),'#122852','#f8f6ec','#163cb0','Georgia',0],
+ ['Botanica',tr("Beauty & wellness"),copyForShop('A moment\nfor you.'),copyForShop('Discover everyday skincare inspired by nature.'),copyForShop('Daily rituals'),'#1b332d','#f1efdf','#526846','Georgia',32],
+ ['Tempo',tr("Sport & lifestyle"),'MOVE\nFASTER.',copyForShop('Explore the new collection for your next run.'),copyForShop('Ready to run'),'#171718','#fafafa','#c6320b','Arial',0]
 ];
 }
 setUI(ui);
@@ -121,12 +201,12 @@ function design(i){
  const bold=i===3,img=lookPath(i);
  const theme={ink,paper,accent,heading,radius,font:'Arial'};
  const logo=n('shopname',{font:heading,weight:bold?900:500,size:23,sm:18,align:'left'});
- const menu=n('nav',{body:copyForShop('Collection | @home\nContact | @contact','Collectie | @home\nContact | @contact'),align:'center',gap:22,size:13,weight:500});
- const nav=box({bg:'paper',fg:'ink',cols:3,pad:18,side:36,mobilePad:12,mobileSide:14,mobileCols:1,gap:6,mast:true,label:'Navigation'},logo,menu,n('nav',{body:copyForShop('Account | @my-account\nCart | @cart','Account | @my-account\nWinkelwagen | @cart'),align:'right',size:13}));
- const intro=overline(['MERIDIAN     /     Nº 01','COLLECTION  N° 01',copyForShop('DAILY RITUALS','HET VERZORGINGSRITUEEL'),'RUNNING  /  01'][i]);
+ const menu=n('nav',{body:copyForShop('Collection | @home\nContact | @contact'),align:'center',gap:22,size:13,weight:500});
+ const nav=box({bg:'paper',fg:'ink',cols:3,pad:18,side:36,mobilePad:12,mobileSide:14,mobileCols:1,gap:6,mast:true,label:'Navigation'},logo,menu,n('nav',{body:copyForShop('Account | @my-account\nCart | @cart'),align:'right',size:13}));
+ const intro=overline(['MERIDIAN     /     Nº 01','COLLECTION  N° 01',copyForShop('DAILY RITUALS'),'RUNNING  /  01'][i]);
  const headline=title(slogan,{size:[69,86,72,91][i],md:[49,60,48,61][i],sm:43,tag:'h1',leading:bold?.91:1.04,weight:bold?900:400});
  const storyText=txt(story,{size:16,md:15,sm:15,leading:1.55});
- const cta1=cta(bold?copyForShop('SHOP NOW   ↗','SHOP NU   ↗'):copyForShop('Discover the collection    →','Ontdek de collectie    →'),'#collection');
+ const cta1=cta(bold?copyForShop('SHOP NOW   ↗'):copyForShop('Discover the collection    →'),'#collection');
  const desc=box({gap:19,vertical:'center',label:'Introduction'},intro,headline,storyText,cta1);
  let hero;
  if(i===0){
@@ -139,17 +219,20 @@ function design(i){
  }else{
  hero=box({bgImage:img,bg:'ink',fg:'paper',height:475,shade:16,side:46,pad:50,gap:0,cols:2,mobileHeight:465,label:'Hero',x:52},desc);
  }
- const row=box({anchor:'collection',bg:'paper',pad:44,side:48,gap:23,label:'Collection'},title(collection,{size:39,weight:bold?800:400,align:i===2?'center':'left'}),...(products.length?[make('products')]:[]));
- const about=box({cols:2,pad:56,bg:'ink',fg:'paper',gap:28,label:'Details'},title([copyForShop('Choose your size.','Kies je maat.'),copyForShop('A fresh look.','Een nieuwe look.'),copyForShop('Chosen with care.','Bewust gekozen.'),'YOUR NEXT MOVE.'][i],{size:44,weight:bold?900:400}),n('contact',{text:copyForShop('Personal advice   ↗','Persoonlijk advies   ↗'),align:'right'}));
- const foot=box({bg:'ink',fg:'paper',cols:2,pad:36,side:44,label:'Footer'},n('shopname',{font:heading,size:26}),n('nav',{align:'right',size:14,body:copyForShop('Contact | @contact\nMy account | @my-account\nCart | @cart','Contact | @contact\nMijn account | @my-account\nWinkelwagen | @cart')}));
- const note=box({bg:'paper',pad:32,gap:14,label:'Service'},title(copyForShop('Need help choosing?','Hulp bij je keuze?'),{size:30}),n('contact',{text:copyForShop('Get in touch   →','Neem contact met ons op   →'),fg:'accent'}));
+ const row=box({anchor:'collection',bg:'paper',pad:44,side:48,gap:23,label:'Collection'},title(collection,{size:39,weight:bold?800:400,align:i===2?'center':'left'}),...(allIds?[make('products')]:[]));
+ const about=box({cols:2,pad:56,bg:'ink',fg:'paper',gap:28,label:'Details'},title([copyForShop('Choose your size.'),copyForShop('A fresh look.'),copyForShop('Chosen with care.'),'YOUR NEXT MOVE.'][i],{size:44,weight:bold?900:400}),n('contact',{text:copyForShop('Personal advice   ↗'),align:'right'}));
+ const foot=box({bg:'ink',fg:'paper',cols:2,pad:36,side:44,label:'Footer'},n('shopname',{font:heading,size:26}),n('nav',{align:'right',size:14,body:copyForShop('Contact | @contact\nMy account | @my-account\nCart | @cart')}));
+ const note=box({bg:'paper',pad:32,gap:14,label:'Service'},title(copyForShop('Need help choosing?'),{size:30}),n('contact',{text:copyForShop('Get in touch   →'),fg:'accent'}));
  const section=(nodes,mode='replace')=>({mode,nodes});
  const parts={home:section([hero,row,about]),header:section([nav]),footer:section([foot]),product:section([native(),note]),category:section([box({bg:'paper',pad:24},overline(({Meridian:'MERIDIAN',Botanica:'BOTANICA',Tempo:'SPORT',Riviera:'RIVIERA'})[name]),title(collection)),native()]),cms:section([native(),fresh(note)]),cart:section([native(),fresh(note)]),contact:section([box({pad:36,bg:'paper'},title('Contact')),native()]),search:section([native(),fresh(note)])};
  return {theme,pages:parts}
 }
 let sample=-1;
-function sampleDialog(i){
+function sampleDialog(i, hydrated=false){
  sample=i;const designDoc=design(i);
+ if (!hydrated) previewProducts(designDoc.pages.home.nodes, 'home', () => {
+  if (dialog.open && sample === i && $('#sampleview')) sampleDialog(i, true);
+ });
  const full=['header','home','footer'].map(k=>render(designDoc.pages[k].nodes,designDoc.theme,site,0,false)).join('');
  dialog.classList.add('lookview');
  show(looks[i][0]+' · '+looks[i][1],'<div class="flex">'+looks.map(([l],j)=>btn('sample:'+j,'',l,l,i===j?'active':'')).join('')+'</div><iframe sandbox="" id="sampleview" title="'+e(tr("Theme preview"))+'"></iframe><p>'+e(tr("Apply styles and nine layouts or just styles and Home. Both options update your draft and can be undone."))+'</p><div class="flex">'+btn('apply:home','',tr("Home only"),tr("Home only"),'soft')+btn('apply:all','tick',tr("Full design"),tr("Full design"),'primary')+'</div>');
@@ -229,7 +312,7 @@ function sidebar(){
  }
  if(mode==='library')s='<h2>'+e(tr("Templates"))+'</h2><p class="intro">'+e(tr("Insert a fully editable section."))+'</p>'+doc.library.map((x,i)=>'<div class="flex">'+btn('reuse:'+i,'star',tr("Insert"),tr(x.label)||label[x.type],'grow')+tiny('forget:'+i,'delete',tr("Remove from library"))+'</div>').join('')+recipes.map(([l,d],i)=>'<button data-a="recipe:'+i+'" class="template"><div style="background:'+palettes[i%4][1]+';color:'+palettes[i%4][0]+'">'+icon(['image','box','product','layers','nav','chips'][i])+e(l)+'</div><p>'+e(d)+'</p></button>').join('');
  if(mode==='time')s='<h2>'+e(tr("Versions"))+'</h2><p class="intro">'+e(tr("Restore as a draft. History holds up to 10 versions or 6 MB."))+'</p>'+flatButton('snapshot','save',tr("Save version"))+(st.live?flatButton('restore:live','time',tr("Published version")):'')+st.history.map((v,i)=>flatButton('restore:'+i,'time',v.at)).join('');
- if(mode==='gear')s='<h2>'+e(tr("File"))+'</h2><p class="intro">'+e(site.name)+' · '+(boot.local?tr("Local sandbox"):'PrestaShop · 0.1.6')+'</p>'+field('language',tr("Design language"),site.lang,site.languages.map(l=>[l.id,l.name.toUpperCase()]))+flatButton('save','save',tr("Save draft"))+flatButton('export','download',tr("Export design"))+flatButton('import','pages',tr("Import design"))+flatButton('pasteJSON','copy',tr('Paste design'))+'<p class="tip">'+e(tr("Check image links and product IDs in the destination shop."))+'</p>'+flatButton('empty','delete',tr("Clear page"))+(st.live?flatButton('withdraw','back',tr("Unpublish")):'')+flatButton('help','help',tr("Help and shortcuts"))+'<p class="credit">'+e(tr("Made by"))+' <b>webvoorondernemers.nl</b></p>';
+ if(mode==='gear')s='<h2>'+e(tr("File"))+'</h2><p class="intro">'+e(site.name)+' · '+(boot.local?tr("Local sandbox"):'PrestaShop · 0.1.8')+'</p>'+field('language',tr("Design language"),site.lang,site.languages.map(l=>[l.id,l.name.toUpperCase()]))+flatButton('save','save',tr("Save draft"))+flatButton('export','download',tr("Export design"))+flatButton('import','pages',tr("Import design"))+flatButton('pasteJSON','copy',tr('Paste design'))+'<p class="tip">'+e(tr("Check image links and product IDs in the destination shop."))+'</p>'+flatButton('empty','delete',tr("Clear page"))+(st.live?flatButton('withdraw','back',tr("Unpublish")):'')+flatButton('help','help',tr("Help and shortcuts"))+'<p class="credit">'+e(tr("Made by"))+' <b>webvoorondernemers.nl</b></p>';
  panel.innerHTML='<button data-a="fold" class="fold">'+icon('close')+' '+e(tr("Close"))+'</button>'+s;
 }
 const palettes=[['#22292b','#f7f5ef','#9c492c'],['#142f35','#eef4f1','#146656'],['#3c2945','#f6f1fa','#693b8c'],['#27231f','#fff4eb','#191c21']];
@@ -261,7 +344,8 @@ function canvas(){
  d.documentElement.lang=ui;
  d.body.className=preview?'':'editing';
  let items=pg().nodes;
- d.getElementById('root').innerHTML=items.length?(key==='home'&&doc.pages.header?.mode==='replace'?'<div data-preview-section="header">'+render(doc.pages.header.nodes,doc.theme,site,0,false)+'</div>':'')+render(items,doc.theme,{...site,category:key.startsWith('category:')?site.categories.find(c=>+c.id===+key.split(':')[1])?.name:''},key.startsWith('product:')?+key.split(':')[1]:0,!preview)+(key==='home'&&doc.pages.footer?.mode==='replace'?'<div data-preview-section="footer">'+render(doc.pages.footer.nodes,doc.theme,site,0,false)+'</div>':''):'<div class="blank"><div class="dots">＋</div><h1>'+e(pageName(key))+'</h1><p>'+e(tr("Choose a template or drag your first block here."))+'</p><button data-a="mode:library">'+e(tr("Choose a template"))+'</button> <button data-a="mode:add">'+e(tr("Blocks"))+'</button></div>';
+ queuePreview(items);
+ d.getElementById('root').innerHTML=items.length?(key==='home'&&doc.pages.header?.mode==='replace'?'<div data-preview-section="header">'+render(doc.pages.header.nodes,doc.theme,site,0,false)+'</div>':'')+render(items,doc.theme,{...site,category:key.startsWith('category:')?site.categories.find(c=>+c.id===+key.split(':')[1])?.name:''},key.startsWith('product:')?+key.split(':')[1]:key==='product'?site.previewId:0,!preview)+(key==='home'&&doc.pages.footer?.mode==='replace'?'<div data-preview-section="footer">'+render(doc.pages.footer.nodes,doc.theme,site,0,false)+'</div>':''):'<div class="blank"><div class="dots">＋</div><h1>'+e(pageName(key))+'</h1><p>'+e(tr("Choose a template or drag your first block here."))+'</p><button data-a="mode:library">'+e(tr("Choose a template"))+'</button> <button data-a="mode:add">'+e(tr("Blocks"))+'</button></div>';
  if(!preview)d.querySelectorAll('details.sbx-faq').forEach(el=>el.open=true);
  d.documentElement.scrollTop=y;mark();SB.clocks(d)
 }
@@ -373,7 +457,7 @@ function issues(){
  const walk=arr=>{for(const x of arr){
  if(x.type==='image'&&!x.alt)err(tr("Missing alternative text"));
  if(['button','link'].includes(x.type)&&(!x.url||x.url==='#'))err(tr("Missing link destination"));
- if(x.ids&&String(x.ids).split(',').some(id=>!site.products.some(p=>+p.id===+id)))err(tr("Check product IDs"));
+ if(x.ids&&String(x.ids).split(',').some(id=>missingProducts.has(+id)))err(tr("Check product IDs"));
  if(x.type==='box'&&!x.children?.length)err(tr("Empty section"));if(x.children)walk(x.children)
  }};walk(p.nodes);
  if(['header','footer','home','cms'].includes(k.split(':')[0])&&p.mode==='replace'&&!p.nodes.some(x=>x.type==='native'))err(tr("Replaces original content"))
@@ -401,17 +485,28 @@ function usePhoto(x,k,url){
  if(k==='gallery')x.body=[x.body,url].filter(Boolean).join('\n');else x[k]=url;
 }
 function action(a){
+ const intent = ++pickerIntent, target = selected, page = key;
+ const picker = ['specific','products','media','urls'].includes(a);
+ const example = a.startsWith('sample:') || a === 'hero' || a === 'recipe:0';
+ if (!boot.local && (picker || example)) {
+  return (picker ? pickerItems() : sampleItems()).then(() => {
+   if (intent === pickerIntent && selected === target && page === key) performAction(a);
+  }).catch(error => toast(tr('Check product IDs')+' · '+error.message));
+ }
+ return performAction(a);
+}
+function performAction(a){
  const [act,...rest]=a.split(':'),v=rest.join(':'),ref=locate(selected),x=ref?.x;
  if(act==='hero'){
  const existing=pg().nodes.find(n=>n.label==='Hero'||n.type==='box'&&n.bgImage);
  if(existing){const photo=existing.children?.find(n=>n.bgImage);return select(photo?.id||existing.id,true)}
  const [hero,grid]=recipes[0][2]();
- if(pg().nodes.length){hero.children.at(-1).url='@contact';hero.children.at(-1).text=copyForShop('Get in touch','Neem contact op')}
+ if(pg().nodes.length){hero.children.at(-1).url='@contact';hero.children.at(-1).text=copyForShop('Get in touch')}
  mutate(()=>{const arr=editPage().nodes;if(!arr.length)arr.push(grid);arr.unshift(hero);selected=hero.id;mode='inspect';focusTab='content'});return reveal()
  }
  if(act==='footerStart'){mutate(()=>{editPage().mode='after';insert(recipes[4][2](),'')});return reveal()}
  if(act==='contactIntro'){
- const intro=title(copyForShop('How can we help?','Waarmee kunnen we je helpen?'),{size:36,pad:24});
+ const intro=title(copyForShop('How can we help?'),{size:36,pad:24});
  mutate(()=>{const page=editPage();if(page.mode!=='replace'&&page.nodes.length){page.nodes[page.mode==='after'?'unshift':'push'](native());page.mode='replace'}else if(!page.nodes.length)page.mode='before';page.nodes.unshift(intro);selected=intro.id;mode='inspect';focusTab='content'});return reveal()
  }
  if(act==='dismiss'){$('#problem').hidden=true;return}
@@ -432,7 +527,13 @@ function action(a){
  if(act==='unselect'){selected='';mode='add';paint();return}
  if(act==='add'&&v==='native'){if(pg().nodes.some(n=>n.type==='native'))return select(pg().nodes.find(n=>n.type==='native').id,true);
  mutate(()=>{editPage().mode='replace';insert([native()],'')});return reveal()}
- if(act==='add')return add([make(v)]);
+ if(act==='add'){
+  const item=make(v);
+  if (v==='products') item.ids='';
+  add([item]);
+  if (['products','product','price','productname','cover'].includes(v) && key.split(':')[0]!=='product') return action('products');
+  return;
+ }
  if(act==='page')return changePage(v);
  if(act==='recipe'){const blocks=recipes[v][2]();if(blocks[0].type==='native'){
  mutate(()=>{selected='';pg().nodes.some(n=>n.type==='native')?blocks.shift():editPage().mode='replace';insert(blocks,'')});reveal()
@@ -451,7 +552,7 @@ function action(a){
  if(errors.length)return show(tr('Review your design'),errors.map(x=>'<p class="tip">'+e(x)+'</p>').join('')+flatButton('cancel','back',tr('Back')));
  const entries=Object.entries(doc.pages).filter(([k,p])=>p.nodes.length&&p.mode!=='off');
  if(!entries.length)return toast(tr("Add a block or enable a page first."));
- return show(boot.local?tr("Publish locally?"):tr("Publish design?"),'<p>'+(boot.local?tr("Only the local demo will change."):tr("These pages will change for visitors to")+' '+e(site.name)+'. '+e(tr("All active pages publish together."))+'')+'</p>'+entries.map(([k,p])=>'<div class="panelrow">'+icon('pages')+e(pageName(k))+'<small>'+p.nodes.length+' '+e(tr("blocks"))+'</small></div>').join('')+(removed.length?'<p class="tip">'+e(tr('These pages will revert to the shop theme'))+'<br>'+removed.map(k=>e(pageName(k))).join(', ')+'</p>':'')+(issues().length?'<div class="tip">'+issues().slice(0,12).map(e).join('<br>')+'</div>':'')+actions('confirm:publish',tr("Publish")));
+ return show(boot.local?tr("Publish locally?"):tr("Publish design?"),'<p>'+(boot.local?tr("Only the local demo will change."):tr("These pages will change for visitors to")+' '+e(site.name)+'. '+e(tr("All active pages publish together."))+'')+'</p>'+entries.map(([k,p])=>'<div class="panelrow">'+icon('pages')+e(pageName(k))+'<small>'+e(tr('Blocks'))+' · '+p.nodes.length+'</small></div>').join('')+(removed.length?'<p class="tip">'+e(tr('These pages will revert to the shop theme'))+'<br>'+removed.map(k=>e(pageName(k))).join(', ')+'</p>':'')+(issues().length?'<div class="tip">'+issues().slice(0,12).map(e).join('<br>')+'</div>':'')+actions('confirm:publish',tr("Publish")));
  }
  if(act==='withdraw')return show(tr("Unpublish design?"),'<p>'+e(tr("The original shop will return. Your draft stays saved."))+'</p>'+actions('confirm:withdraw',tr("Withdraw")));
  if(act==='confirm'){if(busy)return;dialog.close();save(v);return}
