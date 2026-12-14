@@ -34,8 +34,14 @@ class AdminVisualEditorController extends ModuleAdminController
                 if(isset($_FILES['photo']))$result=['url'=>$url.Document::file($_FILES['photo'],$dir)];
                 else {
                     $input=json_decode($_POST['vePayload']??'',true,40,JSON_THROW_ON_ERROR);
-                    if(!in_array($input['action']??null,['save','snapshot','publish','withdraw'],true))throw new InvalidArgumentException('Invalid setting');
-                    $result=$this->module->persist($lang,$input);
+                    if (($input['action'] ?? '') === 'catalogue') {
+                        $result = ['products' => $this->module->editorProducts($lang, $input)];
+                    } else {
+                        if (!in_array($input['action'] ?? null, ['save','snapshot','publish','withdraw'], true)) {
+                            throw new InvalidArgumentException('Invalid setting');
+                        }
+                        $result = $this->module->persist($lang,$input);
+                    }
                 }
                 echo Document::json($result);
             }catch(Throwable $e){http_response_code($e->getCode()===409?409:400);echo Document::json(['error'=>in_array(get_class($e),['InvalidArgumentException','RuntimeException'],true)?$e->getMessage():'Save failed']);}
@@ -47,7 +53,12 @@ class AdminVisualEditorController extends ModuleAdminController
         $site['cms']=array_map(fn($p)=>['id'=>$p['id_cms'],'name'=>$p['meta_title'],'url'=>$ctx->link->getCMSLink((int)$p['id_cms'],null,true,$lang)],CMS::listCms($lang)?:[]);
         $site['categories']=array_map(fn($r)=>['id'=>$r['id_category'],'name'=>$r['name'],'url'=>$ctx->link->getCategoryLink((int)$r['id_category'],null,$lang)],Category::getSimpleCategories($lang)?:[]);
         $site['back']=$ctx->link->getAdminLink('AdminDashboard');
-        $boot=['site'=>$site,'token'=>$nonce,'pages'=>Document::PAGES,'types'=>Document::TYPES,'state'=>$this->module->state($lang)];
+        $state = $this->module->state($lang);
+        if (!$state['rev']) {
+            // The first-run sample has a three-product grid. No price calculation during boot.
+            $site['products'] = $this->module->editorProducts($lang, ['mode'=>'sample']);
+        }
+        $boot=['site'=>$site,'token'=>$nonce,'pages'=>Document::PAGES,'types'=>Document::TYPES,'state'=>$state];
         $assets=$this->module->getPathUri().'assets/';
         require _PS_MODULE_DIR_.'visualeditor/src/editor.php';
         exit;
