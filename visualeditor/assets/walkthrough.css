@@ -1,0 +1,44 @@
+/* Copyright © 2026 webvoorondernemers.nl | SPDX-License-Identifier: AFL-3.0 */
+#ve-tour {
+    position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;
+    padding:0;margin:0;border:0;border-radius:0;background:transparent;
+    box-shadow:none;overflow:hidden;color:#191d2b;
+}
+#ve-tour::backdrop {background:transparent;backdrop-filter:none}
+#ve-tour:has(.ve-spot[hidden]) {background:rgba(16,16,35,.62)}
+#ve-tour .ve-spot {
+    position:absolute;padding:0;min-height:0;border:2px solid white;
+    background:transparent;box-shadow:0 0 0 4px #927bff,0 0 0 200vmax rgba(16,16,35,.62);
+}
+#ve-tour article {
+    position:absolute;width:min(410px,calc(100% - 24px));padding:25px 26px 0;
+    border-radius:18px;background:white;box-shadow:0 18px 70px #100f2740;
+    overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;
+}
+#ve-tour small {display:flex;align-items:center;gap:10px;font-size:13px;font-weight:650;color:#5a3dce}
+#ve-tour small:before {content:"";width:23px;height:23px;background:url(../logo.png) center/contain no-repeat}
+#ve-tour h2 {margin:16px 0 9px;font-size:23px;line-height:1.18;letter-spacing:-.02em;color:inherit}
+#ve-tour p {font-size:15px;line-height:1.55;margin:0;color:#50576a}
+#ve-tour select {width:100%;font-size:15px;padding:8px 12px;border:1px solid #c8c9da;border-radius:8px;background:white;margin-top:18px}
+#ve-tour progress {display:block;width:100%;height:5px;border:0;border-radius:4px;overflow:hidden;margin-top:18px;appearance:none;background:#ece9fc;accent-color:var(--violet)}
+#ve-tour progress::-webkit-progress-bar {background:#ece9fc}
+#ve-tour progress::-webkit-progress-value {background:var(--violet)}
+#ve-tour progress::-moz-progress-bar {background:var(--violet)}
+#ve-tour footer,.ve-help {display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+#ve-tour footer {padding:19px 0 22px;position:sticky;bottom:0;background:white;justify-content:flex-end}
+#ve-tour footer button {min-height:40px;padding:7px 13px}
+#ve-tour footer button:first-child {margin-right:auto;color:#50576a;padding-inline:5px}
+#ve-tour footer button:nth-child(2) {border-color:var(--line)}
+#dialog.guide iframe {height:min(65vh,max(220px,calc(85dvh - 163px)))}
+.ve-help {margin:10px 0 14px;justify-content:space-between}
+@media(max-width:640px) {
+    body:has(#ve-tour[open]) #panel {visibility:hidden}
+}
+@media(max-width:440px),(max-height:490px) {
+    #ve-tour article {padding:16px 16px 0}
+    #ve-tour h2 {font-size:20px;margin-top:10px}
+    #ve-tour p {font-size:14px;line-height:1.4}
+    #ve-tour footer {padding:12px 0 14px;gap:4px}
+    #ve-tour footer button {min-height:36px;font-size:13px;padding:5px 8px}
+}
+@media(max-height:400px) {#ve-tour footer {position:static}}

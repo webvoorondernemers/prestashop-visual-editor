@@ -18,7 +18,7 @@ function setUI(code){
 function chooseUI(){
  return '<select id="uiLang" title="'+e(tr('Editor language'))+'" aria-label="'+e(tr('Editor language'))+'">'+['en',...Object.keys(packs).filter(k=>k!=='en')].map(k=>'<option value="'+e(k)+'" '+(ui===k?'selected':'')+'>'+e(k.toUpperCase())+' · '+e(packs[k].language)+'</option>').join('')+'</select>'
 }
-const css=new URL('shop.css?v=018.2',document.currentScript.src).href;
+const css=new URL('shop.css?v=019',document.currentScript.src).href;
 const clone=x=>JSON.parse(JSON.stringify(x)),uid=()=> 'n'+crypto.getRandomValues(new Uint32Array(2)).join('');
 const icons={looks:'M3 3h8v8H3zM15 3h6v5h-6zM3 15h8v6H3zM15 12h6v9h-6z',
 plus:'M12 5v14M5 12h14',add:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM17.5 14v7M14 17.5h7',layers:'m3 7 9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5',pages:'M5 2h10l4 4v16H5zM14 2v6h5M8 12h8M8 16h6',style:'M3 4h18v6H3zM6 10v4h12v-4M12 14v7',library:'M3 3h18v18H3zM3 9h18M10 9v12',time:'M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l4 2',gear:'M4 6h7M15 6h5M11 3h4v6h-4zM4 17h3M11 17h9M7 14h4v6H7z',back:'M10 5 3 12l7 7M3 12h18',down:'m6 9 6 6 6-6',up:'m6 15 6-6 6 6',right:'m9 6 6 6-6 6',monitor:'M2 3h20v14H2zM12 17v4M8 21h8',tablet:'M5 2h14v20H5zM11 19h2',mobile:'M7 2h10v20H7zM11 19h2',undo:'M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v2',redo:'m15 5 6 6-6 6M21 11H10a6 6 0 0 0-6 6v2',eye:'M2 12Q12 -3 22 12Q12 27 2 12M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',close:'M5 5l14 14M5 19 19 5',copy:'M8 8h13v13H8zM4 16H3V3h13v1',delete:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7',search:'M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0M16 16l6 6',tick:'m4 12 5 5L20 6',save:'M4 3h13l4 4v14H4zM8 3v6h8V3M8 21v-8h9v8',text:'M3 5h18M3 10h13M3 15h18M3 20h9',title:'M4 4h16v4M4 8V4M12 4v16M8 20h8',image:'M3 3h18v18H3zM3 17l5-5 4 4 4-5 5 6M9 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0',box:'M2 5h20v14H2zM12 5v14',button:'M11 17H2V6h20v8M13 12l2 10 2-4 5-2z',rule:'M2 12h20',space:'M3 4h18M3 20h18M12 8v8M9 10l3-3 3 3M9 14l3 3 3-3',faq:'M3 4h18v16H3zM3 12h18M7 8h4M7 16h4M16 8h2M16 16h2',quote:'M3 5h7v8l-5 6H3l3-7H3zM14 5h7v8l-5 6h-2l3-7h-3z',video:'M3 4h18v16H3zM10 9l5 3-5 3z',chips:'M12 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M22 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0',badge:'M3 3h9l10 10-9 9L3 12zM8 8h.1',product:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M8 4l9 5',cart:'M2 4h3l3 12h11l3-9H6M10 20h.1M18 20h.1',account:'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21a8 7 0 0 1 16 0',link:'M9 15l6-6M13 6l2-2a4 4 0 0 1 6 6l-4 4q-3 3-6 0M11 18l-2 2a4 4 0 0 1-6-6l4-4q3-3 6 0',edit:'M3 21l5-1L21 7l-4-4L4 16zM14 6l4 4',drag:'M9 5h.3M15 5h.3M9 12h.3M15 12h.3M9 19h.3M15 19h.3',download:'M12 3v12M6 10l6 6 6-6M3 17v4h18v-4',help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M9 9a3 3 0 1 1 4 3l-1 2M12 17h.1',star:'m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3z'};
@@ -312,7 +312,7 @@ function sidebar(){
  }
  if(mode==='library')s='<h2>'+e(tr("Templates"))+'</h2><p class="intro">'+e(tr("Insert a fully editable section."))+'</p>'+doc.library.map((x,i)=>'<div class="flex">'+btn('reuse:'+i,'star',tr("Insert"),tr(x.label)||label[x.type],'grow')+tiny('forget:'+i,'delete',tr("Remove from library"))+'</div>').join('')+recipes.map(([l,d],i)=>'<button data-a="recipe:'+i+'" class="template"><div style="background:'+palettes[i%4][1]+';color:'+palettes[i%4][0]+'">'+icon(['image','box','product','layers','nav','chips'][i])+e(l)+'</div><p>'+e(d)+'</p></button>').join('');
  if(mode==='time')s='<h2>'+e(tr("Versions"))+'</h2><p class="intro">'+e(tr("Restore as a draft. History holds up to 10 versions or 6 MB."))+'</p>'+flatButton('snapshot','save',tr("Save version"))+(st.live?flatButton('restore:live','time',tr("Published version")):'')+st.history.map((v,i)=>flatButton('restore:'+i,'time',v.at)).join('');
- if(mode==='gear')s='<h2>'+e(tr("File"))+'</h2><p class="intro">'+e(site.name)+' · '+(boot.local?tr("Local sandbox"):'PrestaShop · 0.1.8')+'</p>'+field('language',tr("Design language"),site.lang,site.languages.map(l=>[l.id,l.name.toUpperCase()]))+flatButton('save','save',tr("Save draft"))+flatButton('export','download',tr("Export design"))+flatButton('import','pages',tr("Import design"))+flatButton('pasteJSON','copy',tr('Paste design'))+'<p class="tip">'+e(tr("Check image links and product IDs in the destination shop."))+'</p>'+flatButton('empty','delete',tr("Clear page"))+(st.live?flatButton('withdraw','back',tr("Unpublish")):'')+flatButton('help','help',tr("Help and shortcuts"))+'<p class="credit">'+e(tr("Made by"))+' <b>webvoorondernemers.nl</b></p>';
+ if(mode==='gear')s='<h2>'+e(tr("File"))+'</h2><p class="intro">'+e(site.name)+' · '+(boot.local?tr("Local sandbox"):'PrestaShop · 0.1.9')+'</p>'+field('language',tr("Design language"),site.lang,site.languages.map(l=>[l.id,l.name.toUpperCase()]))+flatButton('save','save',tr("Save draft"))+flatButton('export','download',tr("Export design"))+flatButton('import','pages',tr("Import design"))+flatButton('pasteJSON','copy',tr('Paste design'))+'<p class="tip">'+e(tr("Check image links and product IDs in the destination shop."))+'</p>'+flatButton('empty','delete',tr("Clear page"))+(st.live?flatButton('withdraw','back',tr("Unpublish")):'')+flatButton('help','help',tr("Help and shortcuts"))+'<p class="credit">'+e(tr("Made by"))+' <b>webvoorondernemers.nl</b></p>';
  panel.innerHTML='<button data-a="fold" class="fold">'+icon('close')+' '+e(tr("Close"))+'</button>'+s;
 }
 const palettes=[['#22292b','#f7f5ef','#9c492c'],['#142f35','#eef4f1','#146656'],['#3c2945','#f6f1fa','#693b8c'],['#27231f','#fff4eb','#191c21']];
@@ -382,6 +382,7 @@ function attachDrag(d){
  d.addEventListener('dragover',ev=>drop(ev,false));d.addEventListener('drop',ev=>drop(ev,true));
 }
 function shortcut(ev){
+ if ($('#ve-tour')?.open) return;
  if(!dialog.open&&(ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='s'){
  ev.preventDefault();if(ev.target.isContentEditable)ev.target.blur();action('save');return
  }
@@ -568,7 +569,8 @@ function performAction(a){
  if(act==='import')return $('#importer').click();
  if(act==='empty')return show(tr("Clear page?"),'<p>'+e(tr("Clear the draft for"))+' '+e(pageName(key))+' '+e(tr("· You can undo this."))+'</p>'+actions('clear',tr("Clear")));
  if(act==='clear'){dialog.close();mutate(()=>{doc.pages[key]={nodes:[],mode:'before'};selected=''});return}
- if(act==='help'){const u=new URL('../guide/'+(['nl','de','fr','es','pl'].includes(ui)?ui:'en')+'.html',css).href;dialog.classList.add('guide');show(tr("User guide"),'<p><a target="_blank" rel="noopener noreferrer" href="'+e(u)+'">'+e(tr("Open in new tab"))+' ↗</a></p><iframe title="'+e(tr("User guide"))+'" src="'+e(u)+'"></iframe>');return}
+ if(act==='tour'){dialog.close();tour?.open();return}
+ if(act==='help'){const u=new URL('../guide/'+(['nl','de','fr','es','pl'].includes(ui)?ui:'en')+'.html',css).href;dialog.classList.add('guide');show(tr("User guide"),'<div class="ve-help">'+(tour?btn('tour','time',tour.restartLabel(),tour.restartLabel(),'primary'):'')+'<a target="_blank" rel="noopener noreferrer" href="'+e(u)+'">'+e(tr("Open in new tab"))+' ↗</a></div><iframe title="'+e(tr("User guide"))+'" src="'+e(u)+'"></iframe>');return}
  if(act==='reuse')return add([fresh(doc.library[v])]);
  if(act==='forget'){mutate(()=>doc.library.splice(+v,1));return}
  if(act==='paste'&&clip)return add([fresh(clip)]);
@@ -598,7 +600,7 @@ let lastField;
 document.addEventListener('focusout',ev=>{if(ev.target===lastField)lastField=null});
 document.addEventListener('input',ev=>{
  const el=ev.target,k=el.dataset.field;
- if(el.id==='uiLang'){setUI(el.value);try{localStorage.setItem('visualeditor.lang',ui)}catch{}search='';paint();return}
+ if(el.id==='uiLang'){setEditorLanguage(el.value);return}
  if(el.id==='filter'){search=el.value;$('#tiles').innerHTML=blockList();return}
  if(el.id==='finditem'){dialog.querySelectorAll('.products>*').forEach(l=>l.hidden=!l.textContent.toLowerCase().includes(el.value.toLowerCase()));return}
  if(!k||el.closest('dialog'))return;
@@ -621,5 +623,12 @@ $('#photo').onchange=async ev=>{
  const x=locate(selected)?.x,field=photoField;if(!x)return;
  try{if(file.size>8000000)throw Error(tr('Choose an image under 8 MB.'));let data=new FormData();data.append('photo',file);const {url}=await request(data,true);site.media.unshift(url);if(locate(selected)?.x===x&&dialog.open&&photoField===field){dialog.close();mutate(()=>usePhoto(x,field,url))}}catch(err){dialog.close();toast(err.message)}
 };
+function setEditorLanguage(code){
+ setUI(code);
+ try{localStorage.setItem('visualeditor.lang',ui)}catch{}
+ search='';paint();
+}
+const tour=typeof createEditorTour==='function' && typeof HTMLDialogElement!=='undefined' && packs.en.tour ? createEditorTour({frame,packs,language:()=>ui,setLanguage:setEditorLanguage,tr,scope:boot.tourScope}) : null;
 startFrame();
+tour?.start();
 })();
