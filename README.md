@@ -1,6 +1,14 @@
 # PrestaShop Visual Editor
 
-**webvoorondernemers.nl** · 0.1.8 · preview for PrestaShop 9
+<!-- download:start -->
+[![Download latest version](./download.svg)](https://github.com/webvoorondernemers/prestashop-visual-editor/releases/download/v0.1.8/visualeditor.zip)
+
+**v0.1.8** · Pre-release · [Release notes](https://github.com/webvoorondernemers/prestashop-visual-editor/releases/tag/v0.1.8)
+<!-- download:end -->
+
+Upload `visualeditor.zip` in PrestaShop Module Manager. Test on a staging shop first.
+
+**webvoorondernemers.nl** · PrestaShop 9
 
 ## Free on unlimited domains
 

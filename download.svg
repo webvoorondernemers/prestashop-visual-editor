@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="286" height="52" viewBox="0 0 286 52" role="img" aria-labelledby="label">
+  <title id="label">Download latest version</title>
+  <rect x=".5" y=".5" width="285" height="51" rx="9" fill="#16733c" stroke="#126231"/>
+  <path d="M27 15v15m-6-6 6 6 6-6m-16 6v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M53 12v28" stroke="#fff" stroke-opacity=".3"/>
+  <text x="169" y="32" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" text-anchor="middle">Download latest version</text>
+</svg>
