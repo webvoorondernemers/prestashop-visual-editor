@@ -318,5 +318,56 @@
     "Find a product, category or page by name or number.": "Produkt, Kategorie oder Seite über Name oder Nummer finden.",
     "How can we help?": "Wie können wir helfen?",
     "Text selected. Copy with Ctrl+C.": "Text markiert. Mit Ctrl+C kopieren."
+  },
+  "tour": {
+    "start": "Rundgang starten",
+    "skip": "Überspringen",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "finish": "Abschließen",
+    "restart": "Rundgang erneut starten",
+    "progress": "Schritt {n} von {total}",
+    "steps": [
+      [
+        "Willkommen im visuellen Editor",
+        "Neun kurze Schritte zeigen dir den Einstieg. Wähle unten deine Sprache. Du kannst den Rundgang überspringen und später unter [Help] neu starten."
+      ],
+      [
+        "Seite auswählen",
+        "Oben steht der Name der aktuellen Seite. Klicke nach dem Rundgang darauf, um die Seite zu wechseln. Mit [Specific page] gestaltest du ein einzelnes Produkt."
+      ],
+      [
+        "Mit einer Vorlage beginnen",
+        "Vergleiche unter [Themes] vier Entwürfe. [Home only] ändert auch die gemeinsamen Stile. [Full design] richtet neun Bereiche samt Kopf- und Fußbereich ein."
+      ],
+      [
+        "Überschrift bearbeiten",
+        "Doppelklicke in der Vorschau auf eine Überschrift und gib deinen Text ein. Klicke danach daneben. Füge bei einer leeren Seite zuerst einen Block vom Typ [Heading] hinzu."
+      ],
+      [
+        "Block hinzufügen",
+        "Öffne [Blocks] und ziehe [Product grid] unter eine Überschrift. Wähle über [Choose products] Artikel aus deinem Shop aus."
+      ],
+      [
+        "Die richtige Ebene finden",
+        "In [Layers] gehören eingerückte Zeilen zum Bereich darüber. Wähle den Bereich und dann [Choose background], um das Foto auszutauschen."
+      ],
+      [
+        "Mobile Ansicht prüfen",
+        "Auf großen Bildschirmen wechselst du oben zwischen Computer, Tablet und Telefon. Wähle eine Überschrift und ändere unter [Style] den Wert [Mobile] nur für das Telefon."
+      ],
+      [
+        "Eine Version sichern",
+        "Der Entwurf wird automatisch gespeichert. Wähle vor großen Änderungen [Versions] → [Save version]. Ein Klick auf ein Datum stellt die Version als Entwurf wieder her."
+      ],
+      [
+        "Vor der Veröffentlichung prüfen",
+        "Das Auge öffnet die Vorschau. [Publish] zeigt zuerst eine Übersicht. Nach Bestätigung werden alle aktiven Layouts dieser Shopsprache gemeinsam veröffentlicht. Der Rundgang veröffentlicht nichts."
+      ],
+      [
+        "Hilfe wiederfinden",
+        "Unter [Help] findest du die bebilderte Anleitung und kannst den Rundgang neu starten. Mit Abschließen kehrst du zu deinem unveränderten Entwurf zurück."
+      ]
+    ]
   }
 }

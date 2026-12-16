@@ -372,5 +372,56 @@
     "Contact | @contact\nMy account | @my-account\nCart | @cart": "Contact | @contact\nMijn account | @my-account\nWinkelwagen | @cart",
     "Need help choosing?": "Hulp bij je keuze?",
     "Get in touch   →": "Neem contact met ons op   →"
+  },
+  "tour": {
+    "start": "Start rondleiding",
+    "skip": "Overslaan",
+    "previous": "Vorige",
+    "next": "Volgende",
+    "finish": "Afronden",
+    "restart": "Rondleiding opnieuw starten",
+    "progress": "Stap {n} van {total}",
+    "steps": [
+      [
+        "Welkom in de visuele editor",
+        "In negen korte stappen ontdek je waar je begint. Kies hieronder je taal. Je kunt de rondleiding overslaan en later via [Help] opnieuw starten."
+      ],
+      [
+        "Kies je pagina",
+        "Bovenaan zie je welke pagina je bewerkt. Klik na de rondleiding op de naam om naar een andere pagina te gaan. Via [Specific page] geef je één product een eigen ontwerp."
+      ],
+      [
+        "Begin met een thema",
+        "Vergelijk de vier voorbeelden bij [Themes]. Met [Home only] pas je ook de gedeelde huisstijl aan. [Full design] vult negen onderdelen, inclusief de kop en de voettekst."
+      ],
+      [
+        "Pas de titel aan",
+        "Dubbelklik in het voorbeeld op een kop en typ je eigen tekst. Klik ernaast als je klaar bent. Is de pagina leeg? Voeg dan eerst een [Heading] toe."
+      ],
+      [
+        "Voeg een blok toe",
+        "Open [Blocks] en sleep een [Product grid] onder de titel. Klik op [Choose products] om artikelen uit je eigen winkel te tonen."
+      ],
+      [
+        "Vind de juiste laag",
+        "In [Layers] horen ingesprongen regels bij het onderdeel erboven. Kies de sectie en klik op [Choose background] om de foto te vervangen."
+      ],
+      [
+        "Bekijk de mobiele versie",
+        "Op een breed scherm wissel je bovenaan tussen computer, tablet en telefoon. Selecteer een kop, open [Style] en wijzig [Mobile] om alleen de mobiele tekstgrootte aan te passen."
+      ],
+      [
+        "Maak een herstelpunt",
+        "De editor bewaart je concept automatisch. Kies vóór een grote wijziging [Versions] → [Save version]. Klik later op een datum om die versie als concept terug te zetten."
+      ],
+      [
+        "Controleer vóór publicatie",
+        "Bekijk het ontwerp via het oog. [Publish] toont eerst een overzicht. Na bevestiging gaan alle actieve indelingen van deze winkeltaal tegelijk online. Deze rondleiding publiceert niets."
+      ],
+      [
+        "Kom terug wanneer je wilt",
+        "Bij [Help] vind je de handleiding met screenshots en kun je deze rondleiding opnieuw starten. Klik op Afronden om verder te werken. Je ontwerp is ongewijzigd."
+      ]
+    ]
   }
 }

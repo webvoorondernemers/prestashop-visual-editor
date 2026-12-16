@@ -318,5 +318,56 @@
     "Find a product, category or page by name or number.": "Znajdź produkt, kategorię lub stronę po nazwie lub numerze.",
     "How can we help?": "Jak możemy pomóc?",
     "Text selected. Copy with Ctrl+C.": "Tekst zaznaczony. Skopiuj przez Ctrl+C."
+  },
+  "tour": {
+    "start": "Rozpocznij prezentację",
+    "skip": "Pomiń",
+    "previous": "Wstecz",
+    "next": "Dalej",
+    "finish": "Zakończ",
+    "restart": "Uruchom prezentację ponownie",
+    "progress": "Krok {n} z {total}",
+    "steps": [
+      [
+        "Witamy w edytorze wizualnym",
+        "Poznaj edytor w dziewięciu krótkich krokach. Wybierz język poniżej. Możesz pominąć prezentację i wrócić do niej w sekcji [Help]."
+      ],
+      [
+        "Wybierz stronę",
+        "Na górze widzisz nazwę edytowanej strony. Po prezentacji kliknij ją, aby zmienić stronę. Opcja [Specific page] pozwala zaprojektować kartę jednego produktu."
+      ],
+      [
+        "Wybierz szablon",
+        "Porównaj cztery przykłady w [Themes]. [Home only] zmienia także wspólne style. [Full design] ustawia dziewięć obszarów, w tym nagłówek i stopkę."
+      ],
+      [
+        "Edytuj nagłówek",
+        "Kliknij dwukrotnie nagłówek w podglądzie i wpisz własny tekst. Kliknij obok, aby zakończyć. Jeśli strona jest pusta, najpierw dodaj blok [Heading]."
+      ],
+      [
+        "Dodaj blok",
+        "Otwórz [Blocks] i przeciągnij [Product grid] pod nagłówek. Kliknij [Choose products], aby wybrać produkty ze sklepu."
+      ],
+      [
+        "Znajdź właściwą warstwę",
+        "W [Layers] wcięte wiersze należą do sekcji powyżej. Wybierz sekcję i kliknij [Choose background], aby zmienić zdjęcie."
+      ],
+      [
+        "Sprawdź widok telefonu",
+        "Na szerokim ekranie u góry przełączysz widok komputera, tabletu i telefonu. Wybierz nagłówek i zmień wartość [Mobile] w [Style], aby dopasować rozmiar tylko na telefonie."
+      ],
+      [
+        "Zapisz wersję",
+        "Edytor automatycznie zapisuje szkic. Przed większą zmianą wybierz [Versions] → [Save version]. Kliknij datę, aby przywrócić kopię jako szkic."
+      ],
+      [
+        "Sprawdź przed publikacją",
+        "Kliknij oko, aby zobaczyć podgląd. [Publish] wyświetla podsumowanie. Po potwierdzeniu wszystkie aktywne układy w tym języku zostaną opublikowane razem. Prezentacja niczego nie publikuje."
+      ],
+      [
+        "Wróć do pomocy",
+        "W sekcji [Help] znajdziesz instrukcję ze zdjęciami i ponownie uruchomisz prezentację. Kliknij Zakończ, aby wrócić do niezmienionego projektu."
+      ]
+    ]
   }
 }

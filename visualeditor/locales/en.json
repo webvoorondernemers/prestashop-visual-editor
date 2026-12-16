@@ -318,5 +318,56 @@
     "Find a product, category or page by name or number.": "Find a product, category or page by name or number.",
     "How can we help?": "How can we help?",
     "Text selected. Copy with Ctrl+C.": "Text selected. Copy with Ctrl+C."
+  },
+  "tour": {
+    "start": "Start tour",
+    "skip": "Skip",
+    "previous": "Previous",
+    "next": "Next",
+    "finish": "Finish",
+    "restart": "Restart tour",
+    "progress": "Step {n} of {total}",
+    "steps": [
+      [
+        "Welcome to the visual editor",
+        "Nine quick steps show you where to begin. Choose your language below. You can skip the tour and start it again from [Help] at any time."
+      ],
+      [
+        "Choose a page",
+        "The name at the top shows which page you are editing. Click it after the tour to switch pages. Use [Specific page] to design a single product."
+      ],
+      [
+        "Try a starter theme",
+        "Open [Themes] to compare four designs. [Home only] changes your home page and shared styles. [Full design] sets up nine areas, including the header and footer."
+      ],
+      [
+        "Edit text on the page",
+        "Double-click a heading in the preview to type. Click outside it when you finish. If the page is empty, add a [Heading] first."
+      ],
+      [
+        "Add your own blocks",
+        "Open [Blocks] and drag a [Product grid] below a heading. Use [Choose products] to pick items from your catalogue."
+      ],
+      [
+        "Select the right layer",
+        "In [Layers], indented rows belong to the section above them. Select a section and use [Choose background] to change its photo."
+      ],
+      [
+        "Check the phone layout",
+        "On a wider screen, switch between desktop, tablet and phone at the top. Select a heading, open [Style] and adjust [Mobile] to resize just the phone text."
+      ],
+      [
+        "Save a restore point",
+        "Autosave updates the draft. Before a big change, choose [Versions] → [Save version]. Click a date later to restore that version as a draft."
+      ],
+      [
+        "Review before publishing",
+        "Use the eye to preview. [Publish] first lists the affected pages. All active layouts in this shop language go live together after confirmation. This tour publishes nothing."
+      ],
+      [
+        "Find help again",
+        "Open [Help] for the illustrated guide or to restart this tour. Finish to go back to your design. Your work is unchanged."
+      ]
+    ]
   }
 }

@@ -318,5 +318,56 @@
     "Find a product, category or page by name or number.": "Busca productos, categorías o páginas por nombre o número.",
     "How can we help?": "¿Cómo podemos ayudarte?",
     "Text selected. Copy with Ctrl+C.": "Texto seleccionado. Copia con Ctrl+C."
+  },
+  "tour": {
+    "start": "Iniciar recorrido",
+    "skip": "Omitir",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "finish": "Finalizar",
+    "restart": "Reiniciar recorrido",
+    "progress": "Paso {n} de {total}",
+    "steps": [
+      [
+        "Te damos la bienvenida al editor visual",
+        "Conoce las herramientas en nueve pasos. Elige tu idioma abajo. Puedes omitir el recorrido y reiniciarlo desde [Help] cuando quieras."
+      ],
+      [
+        "Elige una página",
+        "El nombre de arriba indica la página que estás editando. Al terminar el recorrido, pulsa el nombre para cambiar de página. Usa [Specific page] para diseñar un solo producto."
+      ],
+      [
+        "Elige un diseño inicial",
+        "Compara los cuatro ejemplos en [Themes]. [Home only] también aplica los estilos compartidos. [Full design] configura nueve zonas, incluidas la cabecera y el pie."
+      ],
+      [
+        "Edita el título",
+        "Haz doble clic en un título de la vista previa y escribe tu texto. Pulsa fuera para terminar. Si la página está vacía, añade primero un bloque [Heading]."
+      ],
+      [
+        "Añade un bloque",
+        "Abre [Blocks] y arrastra [Product grid] bajo un título. Pulsa [Choose products] para elegir artículos de tu tienda."
+      ],
+      [
+        "Encuentra la capa adecuada",
+        "En [Layers], las filas con sangría pertenecen a la sección superior. Selecciona la sección y pulsa [Choose background] para cambiar la foto."
+      ],
+      [
+        "Revisa la versión móvil",
+        "En pantallas grandes puedes cambiar entre ordenador, tableta y teléfono en la parte superior. Elige un título y ajusta [Mobile] en [Style] para cambiar el tamaño solo en el teléfono."
+      ],
+      [
+        "Guarda una versión",
+        "El borrador se guarda automáticamente. Antes de un cambio importante, pulsa [Versions] → [Save version]. Pulsa una fecha para recuperar esa versión como borrador."
+      ],
+      [
+        "Comprueba antes de publicar",
+        "Usa el ojo para ver el resultado. [Publish] muestra un resumen. Tras confirmar, todos los diseños activos de ese idioma se publican juntos. El recorrido no publica nada."
+      ],
+      [
+        "Vuelve cuando quieras",
+        "Abre [Help] para consultar la guía ilustrada o reiniciar el recorrido. Pulsa Finalizar para volver a tu diseño sin cambios."
+      ]
+    ]
   }
 }

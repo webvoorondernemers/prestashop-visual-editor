@@ -318,5 +318,56 @@
     "Find a product, category or page by name or number.": "Cherchez un produit, une catégorie ou une page par nom ou numéro.",
     "How can we help?": "Comment vous aider ?",
     "Text selected. Copy with Ctrl+C.": "Texte sélectionné. Copiez avec Ctrl+C."
+  },
+  "tour": {
+    "start": "Démarrer la visite",
+    "skip": "Passer",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "finish": "Terminer",
+    "restart": "Relancer la visite",
+    "progress": "Étape {n} sur {total}",
+    "steps": [
+      [
+        "Bienvenue dans l’éditeur visuel",
+        "Découvrez les commandes en neuf étapes. Choisissez votre langue ci-dessous. Vous pouvez passer cette visite et la relancer depuis [Help]."
+      ],
+      [
+        "Choisir une page",
+        "Le nom en haut indique la page ouverte. Après la visite, cliquez dessus pour changer de page. Utilisez [Specific page] pour personnaliser un seul produit."
+      ],
+      [
+        "Choisir un modèle",
+        "Comparez les quatre exemples dans [Themes]. [Home only] applique aussi les styles communs. [Full design] configure neuf zones, dont l’en-tête et le pied de page."
+      ],
+      [
+        "Modifier le titre",
+        "Double-cliquez sur un titre dans l’aperçu et saisissez votre texte. Cliquez ailleurs pour terminer. Si la page est vide, ajoutez d’abord un bloc [Heading]."
+      ],
+      [
+        "Ajouter un bloc",
+        "Ouvrez [Blocks] et faites glisser [Product grid] sous un titre. Cliquez sur [Choose products] pour sélectionner les articles de la boutique."
+      ],
+      [
+        "Trouver le bon calque",
+        "Dans [Layers], les lignes en retrait appartiennent à la section au-dessus. Sélectionnez la section puis [Choose background] pour changer la photo."
+      ],
+      [
+        "Vérifier sur mobile",
+        "Sur grand écran, passez de l’ordinateur à la tablette ou au téléphone en haut. Sélectionnez un titre et modifiez [Mobile] dans [Style] pour ne changer que la taille sur téléphone."
+      ],
+      [
+        "Enregistrer une version",
+        "Le brouillon est enregistré automatiquement. Avant un changement important, choisissez [Versions] → [Save version]. Cliquez ensuite sur une date pour restaurer ce brouillon."
+      ],
+      [
+        "Vérifier avant de publier",
+        "Cliquez sur l’œil pour un aperçu. [Publish] affiche d’abord un récapitulatif. Après confirmation, toutes les pages actives de cette langue sont publiées ensemble. La visite ne publie rien."
+      ],
+      [
+        "Retrouver l’aide",
+        "Ouvrez [Help] pour consulter le guide illustré ou relancer la visite. Cliquez sur Terminer pour retrouver votre projet inchangé."
+      ]
+    ]
   }
 }
