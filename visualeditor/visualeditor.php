@@ -13,7 +13,7 @@ class Visualeditor extends Module
     public function __construct()
     {
         $this->name='visualeditor';
-        $this->version='0.1.8';
+        $this->version='0.1.9';
         $this->author='webvoorondernemers.nl';
         $this->tab='front_office_features';
         $this->bootstrap=true;
