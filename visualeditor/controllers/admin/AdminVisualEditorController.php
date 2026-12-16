@@ -60,6 +60,7 @@ class AdminVisualEditorController extends ModuleAdminController
         }
         $boot=['site'=>$site,'token'=>$nonce,'pages'=>Document::PAGES,'types'=>Document::TYPES,'state'=>$state];
         $assets=$this->module->getPathUri().'assets/';
+        $boot['tourScope']=substr(hash('sha256',$assets.':'.(int)$ctx->shop->id.':'.(int)$ctx->employee->id),0,20);
         require _PS_MODULE_DIR_.'visualeditor/src/editor.php';
         exit;
     }
