@@ -1,9 +1,9 @@
 # PrestaShop Visual Editor
 
 <!-- download:start -->
-[![Download latest version](./download.svg)](https://github.com/webvoorondernemers/prestashop-visual-editor/releases/download/v0.1.8/visualeditor.zip)
+[![Download latest version](./download.svg)](https://github.com/webvoorondernemers/prestashop-visual-editor/releases/download/v0.1.9/visualeditor.zip)
 
-**v0.1.8** · Pre-release · [Release notes](https://github.com/webvoorondernemers/prestashop-visual-editor/releases/tag/v0.1.8)
+**v0.1.9** · Pre-release · [Release notes](https://github.com/webvoorondernemers/prestashop-visual-editor/releases/tag/v0.1.9)
 <!-- download:end -->
 
 Upload `visualeditor.zip` in PrestaShop Module Manager. Test on a staging shop first.
