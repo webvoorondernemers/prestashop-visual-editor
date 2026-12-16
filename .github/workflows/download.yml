@@ -1,0 +1,76 @@
+name: Refresh download button
+
+on:
+  release:
+    types: [published, edited, released, unpublished, deleted]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/download.yml', 'README.md']
+  # Also catch ZIPs attached after publication.
+  schedule:
+    - cron: '27 6 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: readme-download
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.repository == 'webvoorondernemers/prestashop-visual-editor'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Link the newest published installable ZIP, including pre-releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import base64, json, os, re, subprocess
+
+          repo = os.environ['GITHUB_REPOSITORY']
+          def api(path, *args, data=None):
+              cmd = ['gh', 'api', f'repos/{repo}/{path}', *args]
+              return json.loads(subprocess.check_output(cmd, input=data))
+
+          def choose(releases):
+              for release in sorted(releases, key=lambda r: r.get('published_at') or '', reverse=True):
+                  if release['draft'] or not release.get('published_at'):
+                      continue
+                  for asset in release['assets']:
+                      if asset['name'] == 'visualeditor.zip' and asset['state'] == 'uploaded' and asset['size'] > 0:
+                          return release, asset
+              raise SystemExit('No published visualeditor.zip found')
+
+          pages = api('releases?per_page=100', '--paginate', '--slurp')
+          release, asset = choose([r for page in pages for r in page])
+          tag = release['tag_name']
+          if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._+-]*', tag):
+              raise SystemExit('Unsupported release tag')
+          base = f'https://github.com/{repo}/releases'
+          url = f'{base}/download/{tag}/visualeditor.zip'
+          if asset['browser_download_url'] != url:
+              raise SystemExit('Unexpected asset URL')
+          kind = 'Pre-release' if release['prerelease'] else 'Release'
+          snippet = (
+              '<!-- download:start -->\n'
+              f'[![Download latest version](./download.svg)]({url})\n\n'
+              f'**{tag}** · {kind} · [Release notes]({base}/tag/{tag})\n'
+              '<!-- download:end -->'
+          )
+          file = api('contents/README.md?ref=main')
+          old = base64.b64decode(file['content']).decode()
+          new, count = re.subn(r'<!-- download:start -->.*?<!-- download:end -->', lambda _: snippet, old, flags=re.S)
+          if count != 1:
+              raise SystemExit('Expected one download section in README.md')
+          print(f'{kind} {tag}: {url}')
+          if new != old:
+              payload = dict(branch='main', sha=file['sha'], message=f'Link the {tag} installer in the README',
+                             content=base64.b64encode(new.encode()).decode())
+              api('contents/README.md', '--method', 'PUT', '--input', '-', data=json.dumps(payload).encode())
+              print('Download button updated')
+          else:
+              print('Download button already current')
